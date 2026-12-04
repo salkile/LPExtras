@@ -1,0 +1,30 @@
+# Build (Maven)
+target/
+*.jar
+*.class
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Runtime (plugin gera esses ao rodar)
+plugins/LPExtras/
+plugins/LPExtras/visuals-backup-*.yml
+plugins/LPExtras/presets-backup-*.yml
+
+# Temp
+tmp/
+*.tmp

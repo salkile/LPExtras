@@ -1,0 +1,733 @@
+# ============================================================
+#  LPExtras - presets de tags e animações
+#  Um preset tem o mesmo formato de um perfil de grupo (tag + effects).
+#  Ao aplicar um preset, o "text" da tag do grupo é mantido (a menos que o preset defina keep-text: false).
+#  Presets podem ser exportados para presets/export/ e importados de presets/import/.
+# ============================================================
+presets:
+
+  sword_sweep:
+    description: "Espada atravessando a tag com transição de cor sincronizada"
+    tag:
+      colors: ["#FF1E1E", "#3A0000", "#0A0A0A", "#3A0000"]
+      mode: HORIZONTAL
+      cycle: 3.0
+      bold: true
+    effects:
+      - type: ITEM
+        material: NETHERITE_SWORD
+        movement: SWEEP
+        cycle: 2.6
+        scale: 0.5
+        tilt: -45
+        glow: true
+        sync-color: true
+
+  snowfall:
+    description: "Flocos de neve caindo ao redor da tag"
+    tag:
+      colors: ["#FFFFFF", "#A0E8FF", "#55FFFF"]
+      mode: HORIZONTAL
+      cycle: 4.0
+    effects:
+      - type: TEXT
+        text: "❄"
+        movement: FALL
+        cycle: 3.2
+        count: 5
+        distance: 0.6
+        scale: 0.6
+        sync-color: false
+        color: "#FFFFFF"
+
+  aurora:
+    description: "Gradiente aurora boreal com estrelinhas em espiral"
+    tag:
+      colors: ["#00FFA3", "#03E1FF", "#7F5AF0", "#DC1FFF"]
+      mode: DIAGONAL
+      cycle: 5.0
+      spread: 0.7
+    effects:
+      - type: TEXT
+        text: "✦"
+        movement: SPIRAL
+        cycle: 4.0
+        count: 2
+        scale: 0.6
+        sync-color: true
+
+  neon:
+    description: "Neon pulsante rosa/ciano"
+    tag:
+      colors: ["#FF00E6", "#00F0FF"]
+      mode: PULSE
+      cycle: 1.6
+      bold: true
+    effects:
+      - type: TEXT
+        text: "◆"
+        movement: CIRCULAR
+        cycle: 3.0
+        count: 2
+        scale: 0.8
+        sync-color: true
+
+  eclipse:
+    description: "Eclipse: preto/dourado com orbe orbitando"
+    tag:
+      colors: ["#1A1A1A", "#FFB000", "#1A1A1A"]
+      mode: SHINE
+      shine-color: "#FFF4C2"
+      cycle: 3.0
+      bold: true
+    effects:
+      - type: ITEM
+        material: ENDER_EYE
+        movement: ORBITAL
+        cycle: 4.0
+        scale: 0.3
+        glow: true
+        color: "#FFB000"
+
+  fire_trail:
+    description: "Rastro de fogo atravessando a tag"
+    tag:
+      colors: ["#FFDD00", "#FF7700", "#FF0000"]
+      mode: HORIZONTAL
+      cycle: 2.0
+      bold: true
+    effects:
+      - type: ITEM
+        material: BLAZE_POWDER
+        movement: SWEEP
+        cycle: 2.0
+        scale: 0.35
+
+  void:
+    description: "Vazio: fragmentos roxos orbitando e tons roxos escuros"
+    tag:
+      colors: ["#2B0040", "#7A00CC", "#12001F"]
+      mode: CYCLIC
+      cycle: 4.0
+      bold: true
+    effects:
+      - type: TEXT
+        text: "✧"
+        movement: ORBITAL
+        cycle: 3.0
+        count: 3
+        scale: 0.6
+        sync-color: false
+        color: "#B24BFF"
+
+  pulse:
+    description: "Pulso discreto"
+    tag:
+      colors: ["#55FF55"]
+      mode: PULSE
+      cycle: 2.0
+    effects: []
+
+  rainbow:
+    description: "Arco-íris contínuo"
+    tag:
+      colors: ["#FF0000", "#FF7F00", "#FFFF00", "#00FF00", "#00C8FF", "#4B00FF", "#C800FF"]
+      mode: HORIZONTAL
+      cycle: 3.0
+      spread: 1.0
+      name-gradient: true
+    effects: []
+
+  golden_orbit:
+    description: "Maçã dourada orbitando a tag"
+    tag:
+      colors: ["#FFB000", "#FFF066"]
+      mode: SHINE
+      cycle: 2.5
+      bold: true
+    effects:
+      - type: ITEM
+        material: GOLDEN_APPLE
+        movement: ORBITAL
+        cycle: 3.5
+        scale: 0.3
+        spin: 90
+        spin-axis: Y
+
+  # ---- MEMBRO (grupo default): efeitos leves feitos só com símbolos (Text Display) ----
+  membro_verde:
+    description: "MEMBRO verde com brilho + estrelinhas verdes circulando, um brilho orbitando e folhas caindo"
+    # mantém o texto atual da tag (MEMBRO)
+    keep-text: true
+    tag:
+      text: "MEMBRO"
+      colors: ["#003D1F", "#007A3D", "#00C46A", "#7CFFB2", "#00C46A", "#007A3D"]
+      mode: SHINE
+      shine-color: "#EFFFF4"
+      cycle: 2.6
+      spread: 1.0
+      direction: RIGHT
+      bold: true
+    effects:
+      # estrelinhas que acompanham a cor da tag
+      - type: TEXT
+        text: "✦"
+        movement: CIRCULAR
+        cycle: 3.0
+        count: 2
+        distance: 0.6
+        height: 0.1
+        scale: 0.55
+        sync-color: true
+      # brilho verde-claro orbitando
+      - type: TEXT
+        text: "✧"
+        movement: ORBITAL
+        cycle: 4.0
+        count: 1
+        distance: 0.7
+        scale: 0.5
+        sync-color: false
+        color: "#7CFFB2"
+      # folhinhas caindo em volta
+      - type: TEXT
+        text: "❀"
+        movement: FALL
+        cycle: 3.6
+        count: 3
+        distance: 0.6
+        scale: 0.45
+        sync-color: false
+        color: "#A8FFCF"
+
+  membro_leve:
+    description: "MEMBRO verde com brilho + só duas estrelinhas circulando (o mais leve possível)"
+    keep-text: true
+    tag:
+      text: "MEMBRO"
+      colors: ["#003D1F", "#007A3D", "#00C46A", "#7CFFB2", "#00C46A", "#007A3D"]
+      mode: SHINE
+      shine-color: "#EFFFF4"
+      cycle: 2.6
+      spread: 1.0
+      direction: RIGHT
+      bold: true
+    effects:
+      - type: TEXT
+        text: "✦"
+        movement: CIRCULAR
+        cycle: 3.0
+        count: 2
+        distance: 0.6
+        height: 0.1
+        scale: 0.55
+        sync-color: true
+
+  # ============================================================
+  #  PRESETS PROFISSIONAIS — STAFF (staff_*) e RANKS (rank_*)
+  #  Cada preset traz o próprio texto (keep-text: false). Para manter o texto que o
+  #  grupo já tem, troque para keep-text: true. Nenhum é aplicado automaticamente.
+  #  Altura dos efeitos: 0 = meio da tag; >= 0.38 = acima do texto (não cobre a tag).
+  # ============================================================
+
+  # ---- DONO: soberania (vermelho e preto) — espada erguida, obsidianas em órbita, brasas ----
+  staff_dono:
+    description: "DONO soberano: sombra negra indo e voltando no vermelho, espada de netherite erguida com contorno rubro, obsidianas orbitando e brasas caindo"
+    keep-text: false
+    tag:
+      text: "♛ DONO ♛"
+      colors: ["#FF2424", "#C40000", "#5C0000", "#140000", "#5C0000", "#C40000"]
+      mode: REVERSE
+      cycle: 5.0
+      spread: 0.9
+      bold: true
+      name-color: "#FF4A4A"
+      scale: 1.05
+    effects:
+      # emblema: espada apontando para cima, acima da tag
+      - type: ITEM
+        material: NETHERITE_SWORD
+        render: 3D
+        movement: STATIC
+        height: 0.48
+        scale: 0.36
+        tilt: 45
+        glow: true
+        sync-color: false
+        color: "#FF1A1A"
+      # fragmentos de obsidiana com contorno vermelho girando ao redor da cabeça
+      - type: BLOCK
+        material: OBSIDIAN
+        render: 3D
+        movement: ORBITAL
+        cycle: 4.5
+        count: 2
+        scale: 0.12
+        spin: 90
+        spin-axis: Y
+        glow: true
+        sync-color: false
+        color: "#E00000"
+      # brasas caindo
+      - type: TEXT
+        text: "✦"
+        movement: FALL
+        cycle: 3.4
+        count: 2
+        scale: 0.35
+        sync-color: false
+        color: "#FF3B3B"
+
+  # ---- DEV: terminal (verde) — chuva de código, debug stick, bloco de comando "pacote de dados" ----
+  staff_dev:
+    description: "DEV terminal: verde trocando por etapas como um monitor, chuva de 1 e 0 estilo Matrix, debug stick circulando e um bloco de comando saltando como pacote de dados"
+    keep-text: false
+    tag:
+      text: "{ DEV }"
+      colors: ["#00FF41", "#00C433", "#9DFFB8", "#00E03A"]
+      mode: STEPS
+      step-transition: 0.12
+      cycle: 3.2
+      bold: true
+      name-color: "#A6FFC0"
+    effects:
+      - type: TEXT
+        text: "1"
+        movement: FALL
+        cycle: 2.6
+        count: 2
+        scale: 0.38
+        sync-color: false
+        color: "#00FF41"
+      - type: TEXT
+        text: "0"
+        movement: FALL
+        cycle: 3.1
+        count: 2
+        scale: 0.38
+        sync-color: false
+        color: "#00B82E"
+      # a ferramenta do desenvolvedor (com brilho de encantamento), plana, contornando a tag
+      - type: ITEM
+        material: DEBUG_STICK
+        render: 2D
+        movement: CIRCULAR
+        cycle: 6.0
+        scale: 0.3
+      # bloco de comando em miniatura quicando por cima da tag
+      - type: BLOCK
+        material: CHAIN_COMMAND_BLOCK
+        render: 3D
+        movement: BOUNCE
+        height: 0.42
+        cycle: 4.0
+        scale: 0.11
+        spin: 90
+        spin-axis: Y
+
+  # ---- ADMIN: autoridade elétrica (amarelo) — martelo carregando, raios cruzando, energia subindo ----
+  staff_admin:
+    description: "ADMIN elétrico: corrente amarela oscilando, martelo (mace) pulsando como se carregasse energia, raios cruzando por cima e glowstone subindo em espiral"
+    keep-text: false
+    tag:
+      text: "⚡ ADMIN ⚡"
+      colors: ["#FFB300", "#FFE600", "#FFF9C4", "#FFD000"]
+      mode: REVERSE
+      cycle: 2.6
+      spread: 1.1
+      bold: true
+      name-color: "#FFF176"
+    effects:
+      # o "martelo do ban": pulsa no ritmo da tag, contorno com a cor atual da tag
+      - type: ITEM
+        material: MACE
+        render: 3D
+        movement: PULSE
+        height: 0.5
+        cycle: 2.6
+        scale: 0.32
+        tilt: 30
+        glow: true
+        sync-color: true
+      # raios atravessando por cima da tag
+      - type: TEXT
+        text: "⚡"
+        movement: SWEEP
+        height: 0.23
+        cycle: 2.4
+        count: 2
+        scale: 0.45
+        sync-color: false
+        color: "#FFF59D"
+      - type: BLOCK
+        material: GLOWSTONE
+        render: 3D
+        movement: SPIRAL
+        cycle: 3.6
+        count: 2
+        scale: 0.1
+        spin: 120
+        spin-axis: Y
+
+  # ---- MODERADOR: guardião (azul) — escudos em órbita, sentinelas patrulhando, sirene ----
+  staff_moderador:
+    description: "MODERADOR guardião: onda azul calma, dois escudos orbitando como proteção, sentinelas patrulhando por cima e uma sirene azul piscando"
+    keep-text: false
+    tag:
+      text: "✪ MODERADOR ✪"
+      colors: ["#1240FF", "#2F7DFF", "#9AD0FF", "#2F7DFF"]
+      mode: HORIZONTAL
+      cycle: 5.5
+      spread: 0.7
+      direction: RIGHT
+      bold: true
+      name-color: "#A9D6FF"
+    effects:
+      - type: ITEM
+        material: SHIELD
+        render: 3D
+        movement: ORBITAL
+        cycle: 5.0
+        count: 2
+        scale: 0.3
+        spin: 60
+        spin-axis: Y
+        glow: true
+        sync-color: false
+        color: "#2F7DFF"
+      # patrulha: vão e voltam por cima da tag, cruzando-se no meio
+      - type: TEXT
+        text: "❖"
+        movement: HORIZONTAL
+        height: 0.3
+        cycle: 4.0
+        count: 2
+        scale: 0.4
+        sync-color: false
+        color: "#CFE8FF"
+      # sirene: vidro azul com contorno, acendendo e apagando
+      - type: BLOCK
+        material: BLUE_STAINED_GLASS
+        render: 3D
+        movement: FADE
+        height: 0.48
+        cycle: 1.6
+        scale: 0.16
+        glow: true
+        sync-color: false
+        color: "#2F7DFF"
+
+  # ---- HELPER: acolhimento (laranja) — lanterna guiando, corações, bússola ----
+  staff_helper:
+    description: "HELPER acolhedor: tons de pôr do sol se alternando suavemente, lanterna flutuando para guiar, corações circulando e uma bússola orbitando"
+    keep-text: false
+    tag:
+      text: "✚ HELPER ✚"
+      colors: ["#FF6A00", "#FF9A1F", "#FFC069", "#FFB040"]
+      mode: CYCLIC
+      cycle: 6.0
+      bold: true
+      name-color: "#FFD199"
+    effects:
+      - type: BLOCK
+        material: LANTERN
+        render: 3D
+        movement: FLOAT
+        height: 0.55
+        cycle: 3.0
+        scale: 0.42
+      - type: TEXT
+        text: "❤"
+        movement: CIRCULAR
+        cycle: 5.0
+        count: 2
+        scale: 0.4
+        sync-color: false
+        color: "#FFB25C"
+      - type: ITEM
+        material: COMPASS
+        render: 2D
+        movement: ORBITAL
+        cycle: 6.5
+        scale: 0.26
+
+  # ---- EGO SUPREMO: inferno (vermelho) — tornado de brasas, cargas de fogo, núcleo de magma ----
+  rank_ego_supremo:
+    description: "EGO SUPREMO infernal: chamas correndo pela tag em itálico (o nome também queima), tornado de brasas subindo, cargas de fogo orbitando e um núcleo de magma girando"
+    keep-text: false
+    tag:
+      text: "✸ EGO SUPREMO ✸"
+      colors: ["#FF1A1A", "#FF5A00", "#C80000", "#FF2E4D", "#8E0000"]
+      mode: HORIZONTAL
+      cycle: 1.8
+      spread: 1.2
+      direction: LEFT
+      bold: true
+      italic: true
+      name-gradient: true
+      scale: 1.05
+    effects:
+      - type: TEXT
+        text: "✸"
+        movement: SPIRAL
+        cycle: 3.0
+        count: 3
+        scale: 0.4
+        sync-color: false
+        color: "#FF7A1A"
+      - type: ITEM
+        material: FIRE_CHARGE
+        render: 2D
+        movement: ORBITAL
+        cycle: 3.8
+        count: 2
+        scale: 0.26
+        spin: 180
+      - type: BLOCK
+        material: MAGMA_BLOCK
+        render: 3D
+        movement: ROTATE
+        height: 0.46
+        cycle: 4.0
+        scale: 0.18
+        spin-axis: Y
+        glow: true
+        sync-color: false
+        color: "#FF3D00"
+
+  # ---- MASTER: luxo (amarelo-ouro) — totem coroando, estrela cintilando, chuva de ouro ----
+  rank_master:
+    description: "MASTER luxuoso: ouro metálico com reflexo branco percorrendo as letras, totem coroando a tag com uma estrela cintilando e uma chuva de blocos de ouro"
+    keep-text: false
+    tag:
+      text: "✦ MASTER ✦"
+      colors: ["#B8860B", "#FFC800", "#FFF3B0", "#FFC800", "#B8860B"]
+      mode: SHINE
+      shine-color: "#FFFFFF"
+      cycle: 3.4
+      spread: 1.0
+      bold: true
+      name-color: "#FFE27A"
+    effects:
+      - type: ITEM
+        material: TOTEM_OF_UNDYING
+        render: 2D
+        movement: STATIC
+        height: 0.48
+        scale: 0.34
+      - type: TEXT
+        text: "✦"
+        movement: FADE
+        height: 0.74
+        cycle: 2.2
+        scale: 0.32
+        sync-color: false
+        color: "#FFFBE6"
+      - type: BLOCK
+        material: GOLD_BLOCK
+        render: 3D
+        movement: FALL
+        cycle: 3.6
+        count: 3
+        scale: 0.07
+
+  # ---- EGO PLUS: arcano (roxo) — cristal de ametista, fragmentos em halo, rastro mágico ----
+  rank_ego_plus:
+    description: "EGO PLUS arcano: ametista em diagonal, cristal girando acima da tag, fragmentos de ametista em halo e um rastro mágico atravessando"
+    keep-text: false
+    tag:
+      text: "✧ EGO PLUS ✧"
+      colors: ["#7B1FFF", "#B44DFF", "#E6B8FF", "#9933FF"]
+      mode: DIAGONAL
+      cycle: 3.6
+      spread: 0.9
+      bold: true
+      name-color: "#D9B3FF"
+    effects:
+      - type: BLOCK
+        material: AMETHYST_CLUSTER
+        render: 3D
+        movement: ROTATE
+        height: 0.5
+        cycle: 6.0
+        scale: 0.3
+        spin-axis: Y
+      - type: ITEM
+        material: AMETHYST_SHARD
+        render: 2D
+        movement: CIRCULAR
+        cycle: 5.5
+        count: 2
+        scale: 0.26
+        spin: 60
+      - type: TEXT
+        text: "✧"
+        movement: SWEEP
+        height: 0.24
+        cycle: 3.0
+        scale: 0.42
+        sync-color: false
+        color: "#F0D9FF"
+
+  # ---- VIP GULOSO: doceria (branco e verde) — listras de bala de menta, melancias saltando, bolo ----
+  rank_vip_guloso:
+    description: "VIP GULOSO: listras de bala de menta (branco e verde) rolando, fatias de melancia saltitando por cima, um bolo orbitando e açúcar caindo"
+    keep-text: false
+    tag:
+      text: "❀ VIP GULOSO ❀"
+      colors: ["#FFFFFF", "#3DDC84", "#FFFFFF", "#1FAA59"]
+      mode: HORIZONTAL
+      cycle: 4.0
+      spread: 2.0
+      direction: RIGHT
+      bold: true
+      name-color: "#C8FFD9"
+    effects:
+      - type: ITEM
+        material: MELON_SLICE
+        render: 2D
+        movement: BOUNCE
+        height: 0.3
+        cycle: 4.2
+        count: 2
+        scale: 0.22
+      - type: BLOCK
+        material: CAKE
+        render: 3D
+        movement: ORBITAL
+        cycle: 5.0
+        scale: 0.22
+        spin: 60
+        spin-axis: Y
+      - type: TEXT
+        text: "✧"
+        movement: FALL
+        cycle: 3.2
+        count: 2
+        scale: 0.32
+        sync-color: false
+        color: "#FFFFFF"
+
+  # ---- ALLOW: acesso liberado (azul-ciano) — farol, diamantes subindo, halo cristalino ----
+  rank_allow:
+    description: "ALLOW: ciano cristalino com reflexo branco, um farol (beacon) girando acima da tag, diamantes subindo em espiral e um halo de cristais"
+    keep-text: false
+    tag:
+      text: "✔ ALLOW ✔"
+      colors: ["#00D8F0", "#5FF4FF", "#E6FFFF", "#00B4D8"]
+      mode: SHINE
+      shine-color: "#FFFFFF"
+      cycle: 3.0
+      spread: 1.0
+      bold: true
+      name-color: "#B8FAFF"
+    effects:
+      - type: BLOCK
+        material: BEACON
+        render: 3D
+        movement: STATIC
+        height: 0.48
+        scale: 0.2
+        spin: 40
+        spin-axis: Y
+      - type: ITEM
+        material: DIAMOND
+        render: 2D
+        movement: SPIRAL
+        cycle: 3.6
+        count: 2
+        scale: 0.24
+      - type: TEXT
+        text: "◇"
+        movement: CIRCULAR
+        cycle: 4.6
+        count: 2
+        scale: 0.42
+        sync-color: false
+        color: "#B8FAFF"
+
+  # ---- MIDIA: transmissão (roxo e azul) — disco girando, holofotes, notas no ritmo ----
+  rank_midia:
+    description: "MIDIA ao vivo: roxo e azul trocando como canais, disco de vinil girando acima da tag, holofotes orbitando na cor da tag e notas musicais saltando"
+    keep-text: false
+    tag:
+      text: "▶ MIDIA"
+      colors: ["#9B30FF", "#4F6BFF", "#C77DFF", "#2E9BFF"]
+      mode: STEPS
+      step-transition: 0.4
+      cycle: 4.0
+      bold: true
+      name-color: "#C9B8FF"
+    effects:
+      - type: ITEM
+        material: MUSIC_DISC_MALL
+        render: 2D
+        movement: ROTATE
+        height: 0.5
+        cycle: 2.0
+        scale: 0.28
+      # holofotes: o contorno acompanha a cor atual da tag (roxo/azul)
+      - type: BLOCK
+        material: SEA_LANTERN
+        render: 3D
+        movement: ORBITAL
+        cycle: 4.4
+        count: 2
+        scale: 0.1
+        glow: true
+        sync-color: true
+      - type: TEXT
+        text: "♪"
+        movement: BOUNCE
+        height: 0.18
+        cycle: 3.0
+        scale: 0.42
+        sync-color: true
+      - type: TEXT
+        text: "♫"
+        movement: BOUNCE
+        height: 0.18
+        cycle: 3.8
+        scale: 0.42
+        sync-color: true
+
+  # ---- BOOSTER: impulso (rosa) — foguete atravessando, gema pulsando, brilhos caindo ----
+  rank_booster:
+    description: "BOOSTER: rosa pulsando como energia de impulso, foguete atravessando por cima da tag, gema rosa (froglight) pulsando com contorno na cor da tag e brilhos caindo"
+    keep-text: false
+    tag:
+      text: "◆ BOOSTER ◆"
+      colors: ["#FF3DCB", "#FF7AD9", "#FFC4EE", "#F01FAF"]
+      mode: PULSE
+      cycle: 2.4
+      spread: 1.0
+      bold: true
+      name-color: "#FFB8EA"
+    effects:
+      - type: ITEM
+        material: FIREWORK_ROCKET
+        render: 2D
+        movement: SWEEP
+        height: 0.26
+        cycle: 2.8
+        scale: 0.28
+        tilt: -45
+      - type: BLOCK
+        material: PEARLESCENT_FROGLIGHT
+        render: 3D
+        movement: PULSE
+        height: 0.52
+        cycle: 2.4
+        scale: 0.14
+        spin: 45
+        spin-axis: Y
+        glow: true
+        sync-color: true
+      - type: TEXT
+        text: "✧"
+        movement: FALL
+        cycle: 3.0
+        count: 2
+        scale: 0.34
+        sync-color: false
+        color: "#FFD6F5"

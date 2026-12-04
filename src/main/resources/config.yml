@@ -1,0 +1,122 @@
+# ============================================================
+#  LPExtras - configuração principal
+#  Extensão visual e administrativa do LuckPerms
+#  Documentação completa: pasta docs/ que acompanha o plugin
+# ============================================================
+
+# Prefixo das mensagens do plugin (MiniMessage)
+prefix: "<gradient:#7F5AF0:#2CB67D><b>LPExtras</b></gradient> <dark_gray>»</dark_gray> "
+
+interface:
+  # AUTO   = usa Dialogs nativos do Paper quando disponíveis (1.21.7+), senão menus de baú
+  # DIALOG = força Dialogs (se o servidor não suportar, cai para baú automaticamente)
+  # CHEST  = sempre usa menus de baú (útil com clientes antigos via ViaVersion)
+  mode: AUTO
+  # Quantos itens por página nas listas (grupos, permissões, membros...)
+  page-size: 24
+  # Som ao clicar em botões (chave de som vanilla; deixe vazio para desativar)
+  click-sound: "ui.button.click"
+
+visual:
+  # Liga/desliga todo o motor visual (tags animadas acima da cabeça e efeitos)
+  enabled: true
+  # Como escolher o perfil visual do jogador:
+  # HIGHEST_WEIGHT = grupo de maior peso (weight) que tenha perfil visual ativo
+  # PRIMARY        = apenas o grupo primário do LuckPerms
+  group-selection: HIGHEST_WEIGHT
+
+  nametag:
+    # ABOVE   = mostra a tag animada ACIMA do nome vanilla (mais compatível, recomendado)
+    # REPLACE = esconde o nome vanilla (time de scoreboard) e mostra "tag + nome" animados
+    # "OFF"   = não cria tag acima da cabeça (os efeitos de itens/blocos/símbolos continuam)
+    mode: ABOVE
+    # Altura extra acima da cabeça (em blocos) para cada modo
+    above-offset: 0.55
+    replace-offset: 0.28
+    # O próprio jogador vê sua tag/efeitos (em terceira pessoa)?
+    show-own: false
+    # Esconder a tag enquanto o jogador está agachado
+    hide-when-sneaking: true
+    # Formato usado no modo REPLACE (placeholders <tag> e <name>)
+    format: "<tag> <name>"
+    # Cor de fundo da tag (ARGB hex). 00000000 = transparente
+    background: "00000000"
+    shadow: true
+    see-through: false
+
+  # Distância máxima (blocos) em que outros jogadores veem as animações.
+  # Sem observadores dentro dessa distância, a animação do jogador é pausada.
+  view-distance: 48
+  # Intervalo (ticks) entre atualizações das animações de itens (interpoladas no cliente)
+  transform-interval: 2
+  # Intervalo (ticks) entre atualizações do texto/gradiente da tag
+  text-interval: 2
+  # Seguimento rígido: a tag e os efeitos são "montados" no jogador no cliente de quem olha,
+  # e o próprio jogo os desenha presos à cabeça, como um nametag vanilla (sem atraso,
+  # balanço ou oscilação, mesmo voando/correndo). No servidor as entidades continuam livres,
+  # então teleportes entre mundos, portais e /tp de outros plugins NÃO são afetados.
+  # Só desative se outro plugin de pacotes tiver conflito (aí a tag volta a seguir por teleporte).
+  client-mount: true
+  # Apenas para client-mount: false — interpolação do teleporte que segue o jogador (ticks, 0-59)
+  follow-smoothing: 2
+  # Limite de entidades de exibição por jogador (proteção de desempenho)
+  max-entities-per-player: 12
+
+  # ============================================================
+  #  Mobs visuais (categoria "Mobs do Minecraft")
+  #  Criaturas do Minecraft integradas à tag, renderizadas por pacotes.
+  #  São exclusivamente visuais: sem IA, colisão, dano, drops ou comportamento.
+  # ============================================================
+  mobs:
+    # Liga/desliga a categoria de mobs visuais
+    enabled: true
+    # Usa pacotes NMS para renderizar os mobs (requer Paper; mantenha true).
+    # Se desabilitado, a categoria Mob não é renderizada (os efeitos ficam inativos).
+    packets: true
+    # Número máximo de mobs visuais por jogador (proteção de desempenho)
+    max-per-player: 4
+
+  # Brilho máximo fixo nas entidades de exibição (não escurecem à noite)
+  fullbright: true
+  # Duração da pré-visualização (segundos)
+  preview-seconds: 15
+
+chat:
+  # Formata o chat com a tag do grupo — mesmo gradiente/estilo da tag acima da cabeça,
+  # "congelado" no quadro atual da animação (mesmo relógio da tag e do TAB).
+  # Desative se você já usa outro plugin de chat (EssentialsChat, LPC, VentureChat...) e use
+  # o placeholder %lpextras_tag_chat% no formato dele.
+  enabled: true
+  # Aceita também placeholders do PlaceholderAPI, ex. a tag do clã:
+  #   "<tag> <name> %pclan_tag_color%<dark_gray> » </dark_gray><white><message>"
+  # (se o valor vier vazio — jogador sem clã — ele some junto com o espaço antes dele)
+  format: "<tag> <name><dark_gray> » </dark_gray><white><message>"
+  # Clareia só o necessário as cores muito escuras da tag (ex.: preto/roxo-escuro) para
+  # continuarem legíveis no fundo escuro do chat. A mensagem nunca é colorida.
+  readable-colors: true
+
+tablist:
+  # Atualiza o nome do jogador na lista TAB com a tag animada (sem o plugin TAB).
+  # Com o plugin TAB, use os placeholders %lpextras_tag% / %lpextras_name% (veja docs/10).
+  enabled: true
+  # A cada quantos ticks verificar se o quadro mudou (só envia quando muda)
+  interval: 2
+  format: "<tag> <name>"
+  # Em quantos quadros o ciclo de cores é dividido na lista (máx. 10 quadros/s).
+  # Mais = mais suave; menos = menos pacotes. 20 é um bom equilíbrio.
+  frames-per-cycle: 20
+  # Teto de pacotes de lista por segundo (cada troca vai para todos os online).
+  # Em servidores cheios as trocas são distribuídas para não passar disso.
+  max-packets-per-second: 2000
+  # Clareia cores muito escuras para serem legíveis no fundo da lista
+  readable-colors: true
+
+compatibility:
+  # Se o plugin TAB (NEZNAMY) estiver instalado, não mexe na tablist
+  disable-tablist-with-tab-plugin: true
+  # Se o plugin TAB estiver instalado e o modo for REPLACE, volta automaticamente para ABOVE
+  force-above-with-tab-plugin: true
+  # Registra placeholders do PlaceholderAPI (%lpextras_tag%, %lpextras_group%, ...)
+  placeholderapi: true
+
+debug: false

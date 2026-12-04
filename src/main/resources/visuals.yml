@@ -1,0 +1,137 @@
+# ============================================================
+#  LPExtras - perfis visuais por grupo do LuckPerms
+#  A chave é o NOME do grupo no LuckPerms (minúsculo).
+#  Perfis de grupos que não existem no LP são simplesmente ignorados.
+#  Tudo aqui pode ser editado pelo /elp -> Visual (não precisa mexer no arquivo).
+# ============================================================
+groups:
+
+  dono:
+    enabled: true
+    tag:
+      text: "✦ DONO ✦"
+      colors: ["#FF1E1E", "#B00000", "#3A0000", "#0A0A0A", "#3A0000", "#B00000"]
+      mode: HORIZONTAL
+      cycle: 3.0
+      spread: 1.0
+      direction: RIGHT
+      bold: true
+      name-gradient: false
+      name-color: "#FFD6D6"
+    effects:
+      - type: ITEM
+        material: NETHERITE_SWORD
+        movement: SWEEP
+        cycle: 2.6
+        scale: 0.5
+        tilt: -45
+        glow: true
+        sync-color: true
+
+  dev:
+    enabled: true
+    tag:
+      text: "DEV"
+      colors: ["#00FFFF", "#0088AA"]
+      mode: PULSE
+      cycle: 2.0
+      bold: true
+      name-color: "#CCFFFF"
+    effects:
+      - type: TEXT
+        text: "⚡"
+        movement: CIRCULAR
+        cycle: 3.0
+        count: 2
+        scale: 0.55
+        sync-color: true
+
+  master:
+    enabled: true
+    tag:
+      text: "★ MASTER ★"
+      colors: ["#FFB000", "#FFE066"]
+      mode: SHINE
+      cycle: 2.5
+      shine-color: "#FFFFFF"
+      bold: true
+      name-color: "#FFF2C2"
+    effects:
+      - type: ITEM
+        material: NETHER_STAR
+        movement: HORIZONTAL
+        cycle: 3.0
+        scale: 0.35
+        spin: 180
+        spin-axis: Y
+        glow: true
+        sync-color: false
+        color: "#FFD700"
+
+  ego_supremo:
+    enabled: true
+    tag:
+      text: "EGO SUPREMO"
+      colors: ["#FF00CC", "#7F5AF0", "#00C2FF", "#2CB67D", "#FFE600", "#FF7A00"]
+      mode: HORIZONTAL
+      cycle: 4.0
+      spread: 0.8
+      bold: true
+      name-gradient: true
+    effects: []
+
+  admin:
+    enabled: true
+    tag:
+      text: "ADMIN"
+      colors: ["#FF5555", "#FFAA00"]
+      mode: REVERSE
+      cycle: 3.0
+      bold: true
+    effects:
+      - type: ITEM
+        material: SHIELD
+        movement: FLOAT
+        cycle: 3.0
+        distance: 0.08
+        height: 0.45
+        scale: 0.3
+    
+  mod:
+    enabled: true
+    tag:
+      text: "MOD"
+      colors: ["#55FF55", "#00AA88"]
+      mode: CYCLIC
+      cycle: 4.0
+      bold: true
+    effects: []
+
+  vip:
+    enabled: true
+    tag:
+      text: "VIP"
+      colors: ["#55FFFF", "#FFFFFF", "#A0E8FF"]
+      mode: HORIZONTAL
+      cycle: 3.5
+      bold: true
+    effects:
+      - type: TEXT
+        text: "❄"
+        movement: FALL
+        cycle: 3.2
+        count: 4
+        distance: 0.6
+        scale: 0.55
+        sync-color: false
+        color: "#FFFFFF"
+
+  default:
+    enabled: true
+    tag:
+      text: "MEMBRO"
+      colors: ["#AAAAAA", "#DDDDDD"]
+      mode: SHINE
+      cycle: 5.0
+      shine-color: "#FFFFFF"
+    effects: []

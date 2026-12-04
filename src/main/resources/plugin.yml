@@ -1,0 +1,75 @@
+name: LPExtras
+version: '${project.version}'
+main: dev.lpextras.LPExtrasPlugin
+api-version: '1.21'
+description: Extensão visual e administrativa do LuckPerms (tags animadas, gradientes, efeitos, mobs visuais e painéis nativos).
+authors: [LPExtras]
+website: https://github.com/lpextras
+depend: [LuckPerms]
+softdepend: [PlaceholderAPI, TAB]
+folia-supported: false
+
+commands:
+  elp:
+    description: Painel principal do LPExtras
+    usage: /elp [reload|preview|debug|version|trace|player|group|effects|menu|preset]
+    aliases: [lpextras, lpx]
+
+permissions:
+  lpextras.admin:
+    description: Acesso total ao LPExtras
+    default: op
+    children:
+      lpextras.use: true
+      lpextras.groups: true
+      lpextras.permissions: true
+      lpextras.visual: true
+      lpextras.players: true
+      lpextras.reload: true
+      lpextras.preview: true
+      lpextras.presets: true
+      lpextras.settings: true
+      lpextras.debug: true
+      lpextras.inheritance: true
+  lpextras.use:
+    description: Permite abrir o /elp (as seções dependem das outras permissões)
+    default: op
+  lpextras.groups:
+    description: Criar, editar e excluir grupos do LuckPerms
+    default: op
+  lpextras.inheritance:
+    description: Gerenciar heranças entre grupos
+    default: op
+  lpextras.permissions:
+    description: Gerenciar permissões de grupos e usar o rastreador de permissões
+    default: op
+  lpextras.visual:
+    description: Acesso ao Tag Studio / editor visual de animações
+    default: op
+  lpextras.mobs:
+    description: Usar e configurar mobs visuais (categoria Mobs do Minecraft)
+    default: op
+  lpextras.mobs.see:
+    description: Ver os mobs visuais de outros jogadores (override de visibilidade)
+    default: op
+  lpextras.players:
+    description: Gerenciar jogadores (grupos, permissões individuais)
+    default: op
+  lpextras.reload:
+    description: Recarregar o LPExtras
+    default: op
+  lpextras.preview:
+    description: Pré-visualizar tags/animações
+    default: op
+  lpextras.presets:
+    description: Gerenciar, importar e exportar presets
+    default: op
+  lpextras.settings:
+    description: Alterar configurações do motor visual
+    default: op
+  lpextras.debug:
+    description: Ver informações de debug
+    default: op
+  lpextras.toggle:
+    description: Permite ao jogador ligar/desligar a exibição de efeitos para si (/elp effects)
+    default: true
