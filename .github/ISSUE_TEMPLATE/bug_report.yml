@@ -1,0 +1,100 @@
+name: Bug Report
+description: Report a problem or unexpected behavior in LPExtras
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in the details below so we can
+        reproduce and fix it quickly.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the problem.
+      placeholder: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce the issue?
+      placeholder: |
+        1. Go to ...
+        2. Do ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened.
+    validations:
+      required: true
+  - type: input
+    id: lpextras-version
+    attributes:
+      label: LPExtras version
+      description: The LPExtras version you are running (e.g. 1.4.0).
+      placeholder: 1.4.0
+    validations:
+      required: true
+  - type: input
+    id: paper-version
+    attributes:
+      label: Paper version
+      description: The Paper build/version (e.g. 1.21.1-133).
+      placeholder: 1.21.1-133
+    validations:
+      required: true
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      description: The Minecraft version (e.g. 1.21.1).
+      placeholder: 1.21.1
+    validations:
+      required: true
+  - type: input
+    id: java-version
+    attributes:
+      label: Java version
+      description: The Java version the server runs (e.g. 21.0.5).
+      placeholder: 21.0.5
+  - type: input
+    id: luckperms-version
+    attributes:
+      label: LuckPerms version
+      description: The LuckPerms version (e.g. 5.5.93).
+      placeholder: 5.5.93
+  - type: textarea
+    id: plugins
+    attributes:
+      label: Other relevant plugins
+      description: Plugins installed that may be related (TAB, PlaceholderAPI, chat/packet plugins...).
+      placeholder: TAB 6.2.1, PlaceholderAPI 2.11.6
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / error messages
+      description: Paste relevant log excerpts or error messages. Wrap in code blocks.
+      render_shell: true
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: If applicable, add screenshots that help explain the problem.
+    validations:
+      required: false

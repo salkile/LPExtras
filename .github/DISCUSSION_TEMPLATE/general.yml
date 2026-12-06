@@ -1,0 +1,17 @@
+name: General Discussion
+description: General conversations about LPExtras
+title: "[General] "
+labels: ["general"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share general thoughts, discussions and updates about LPExtras. Be respectful and follow the
+        [Code of Conduct](../blob/main/CODE_OF_CONDUCT.md).
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+      description: What would you like to discuss?
+    validations:
+      required: true

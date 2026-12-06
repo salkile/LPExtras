@@ -1,0 +1,96 @@
+# Changelog
+
+All notable changes to **LPExtras** are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
+adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.4.0] - 2026-12-06
+
+The first public, fully-documented release of LPExtras.
+
+### Added
+
+- **Visual mobs selection system** — search by name or ID, full category separation and complete
+  pagination. All mobs in a category (and the search) are accessible, and selection works from any
+  page or category.
+- **Selection self-test** — `elp debug selftest` now verifies the mob selection flow (categories,
+  search, pagination coverage, selection by id).
+- **Complete documentation** — English Wiki covering getting started, features, configuration,
+  commands, developers and troubleshooting, alongside the Portuguese guides.
+- **Repository tooling** — issue templates, pull request template, contributing guide, code of
+  conduct, security policy, support guide and agent instructions.
+- **GitHub Actions** — automated build, compatibility check and release workflows.
+
+### Fixed
+
+- **Mob selection menu** — the picker mutated a single already-shown panel instead of rebuilding it,
+  so the search never applied, only the first page was shown, categories were ignored and
+  navigation did not refresh the list. `MobMenus.openPick` now keeps the state (category, query,
+  page) and rebuilds + re-shows the panel on every change.
+
+### Changed
+
+- Project version bumped to **1.4.0**.
+- Repository reorganized for a professional, contribution-ready presentation.
+
+## [1.3.0]
+
+### Added
+
+- **Visual mobs** — virtual Vanilla entities spawned via NMS packets (no AI, no collision, no client
+  mods). Catalog of 82 (1.21.1) / 90 (26.3) mobs across 5 categories, with behavior, orientation,
+  visibility, variants and native animation.
+- **Native Paper Dialogs** — `/elp` panel uses native Dialogs with automatic chest-menu fallback.
+- **Mob editor and self-test** — `/elp` mob editor plus `elp debug selftest` mob diagnostics.
+
+### Fixed
+
+- **Invisible mobs after save** — `MobRender` now applies the computed target position on spawn and
+  every tick (`applyTransform`), so mobs no longer render at the world origin.
+
+## [1.1.1]
+
+### Fixed
+
+- **Tag flicker/jump glitch** — each position packet caused a visible "hop" (~0.55 block). The tag is
+  now fully interpolated on 1.21.1 and 26.3 (0 visible jumps).
+
+## [1.1.0]
+
+### Added
+
+- **Rigid follow** — tags and effects are mounted on the player client-side like a vanilla nametag,
+  with no delay, sway or oscillation, even flying or running.
+- **Animated TAB list and chat** — the same animation on the same clock as the head tag.
+
+### Changed
+
+- **Particle system removed** — all effects now use native display entities (Item/Block/Text
+  Display), no longer dependent on the client's "Particles" option. Old configs migrate
+  automatically (`SNOWFALL` → `❄` + `FALL`), with backups.
+
+## [1.0.0]
+
+### Added
+
+- **Animated group tags** from LuckPerms — above the head, in chat and in the TAB list.
+- **9 animated gradient modes** — horizontal, vertical, diagonal, pulsing, reverse, cyclic, stepped,
+  glow and static.
+- **Display-entity effects** — items, miniature blocks and symbols.
+- **13 movement types** — static, horizontal, vertical, orbital, pulsing, rotation, float, sweep,
+  bounce, circular, fade, spiral, fall.
+- **`/elp` panel** with full LuckPerms management: groups, players, inheritances, permissions,
+  contexts.
+- **Permission inspector** — origin, conflicts, duplicates, denials.
+- **12 ready-made presets** plus Christmas and MAGNATA packs, with export/import.
+- **Performance engine** — shared frame cache, animates only what is watched, pauses with no
+  observers.
+- **Particle effects** (removed in 1.1.0).
+- **Paper 1.21 → 26.3** compatibility with a single jar.
+
+[1.4.0]: https://github.com/salkile/LPExtras/releases/tag/v1.4.0
+[1.3.0]: https://github.com/salkile/LPExtras/releases/tag/v1.3.0
+[1.1.1]: https://github.com/salkile/LPExtras/releases/tag/v1.1.1
+[1.1.0]: https://github.com/salkile/LPExtras/releases/tag/v1.1.0
+[1.0.0]: https://github.com/salkile/LPExtras/releases/tag/v1.0.0

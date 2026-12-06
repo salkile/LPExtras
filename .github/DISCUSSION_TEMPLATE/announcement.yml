@@ -1,0 +1,10 @@
+name: Announcement
+description: Official announcements from the LPExtras project
+title: "[Announcement] "
+labels: ["announcement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Official announcement from the LPExtras project. Maintainers use this template to share
+        releases, milestones and important updates.

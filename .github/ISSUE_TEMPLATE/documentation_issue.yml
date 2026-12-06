@@ -1,0 +1,46 @@
+name: Documentation Issue
+description: Report a problem, gap or inconsistency in the LPExtras documentation
+title: "[Docs]: "
+labels: ["documentation", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the documentation. Let us know what is wrong or missing.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of documentation issue
+      description: What kind of documentation problem is this?
+      options:
+        - Incorrect / outdated information
+        - Missing topic
+        - Broken link
+        - Unclear explanation
+        - Translation / wording
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Which document and section? (e.g. wiki/03-configuration/01-main.md, README, docs/15)
+      placeholder: wiki/03-configuration/01-main.md
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the issue in detail. If the information is incorrect, say what is wrong
+        and what it should say.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      description: If you have a suggestion for the correct/clearer text, share it.
+    validations:
+      required: false

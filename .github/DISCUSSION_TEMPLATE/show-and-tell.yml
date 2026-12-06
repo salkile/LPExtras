@@ -1,0 +1,37 @@
+name: Show and Tell
+description: Show your LPExtras setup, tags and servers
+title: "[Show & Tell] "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Show off your LPExtras setup! Share your tags, gradients, effects, mobs or server. Include
+        screenshots or GIFs if you have them.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe your setup and what you built with LPExtras.
+    validations:
+      required: true
+  - type: input
+    id: server-version
+    attributes:
+      label: Paper / Minecraft version
+      placeholder: 1.21.1-133
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Configuration / presets used
+      description: Optional — share the gradient, effects or presets you used.
+      render_shell: true
+    validations:
+      required: false
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots / GIFs
+      description: Paste links to screenshots or GIFs demonstrating your setup.
+    validations:
+      required: false

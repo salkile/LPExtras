@@ -1,0 +1,24 @@
+name: Ideas & Feedback
+description: Share ideas, suggestions and feedback for LPExtras
+title: "[Idea] "
+labels: ["idea", "feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your ideas and feedback. For formal feature requests that should be tracked, use the
+        [Feature Request](../issues/new?template=feature_request.yml) issue template instead.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea or feedback
+      description: What would you like to see or improve?
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why this matters
+      description: How would this help you or the community?
+    validations:
+      required: false

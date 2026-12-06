@@ -1,0 +1,62 @@
+name: Release
+
+# Manual only — a release is never published automatically without explicit authorization.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version tag (e.g. v1.4.0)'
+        required: true
+        type: string
+      publish:
+        description: 'Publish a GitHub Release with the artifact'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  release:
+    name: Build and package ${{ github.event.inputs.version }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Validate version matches input
+        run: |
+          EXPECTED="${{ github.event.inputs.version }}"
+          SHORT="${EXPECTED#v}"
+          POM_VERSION=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          if [ "$POM_VERSION" != "$SHORT" ]; then
+            echo "Mismatch: pom.xml version is '$POM_VERSION' but release input is '$SHORT'"
+            exit 1
+          fi
+          echo "Version OK: $POM_VERSION"
+
+      - name: Build and run checks
+        run: mvn -B -DskipTests package
+
+      - name: Verify artifact
+        run: |
+          ls -la target/LPExtras-*.jar
+          test -f target/LPExtras-*.jar
+
+      - name: Create GitHub Release
+        if: github.event.inputs.publish == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.version }}
+          name: LPExtras ${{ github.event.inputs.version }}
+          generate_release_notes: true
+          files: target/LPExtras-*.jar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

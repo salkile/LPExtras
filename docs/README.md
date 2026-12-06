@@ -1,4 +1,4 @@
-# LPExtras 1.3.0 — Documentação
+# LPExtras 1.4.0 — Documentação
 
 > Extensão **visual e administrativa** para o LuckPerms em servidores Paper.
 > Tags animadas por grupo, gradientes contínuos, efeitos com itens, blocos e símbolos presos ao jogador,
@@ -11,6 +11,10 @@ Se você remover o LPExtras, seus dados do LuckPerms continuam exatamente iguais
 
 **Sem resource pack. Sem mods no cliente.** Tudo é feito com recursos vanilla:
 Text/Item/Block Display entities, pacotes vanilla de passageiros (montagem só no cliente), componentes Adventure e a Dialog API do Paper.
+
+> **Documentação em inglês:** a **Wiki** principal do projeto está em [`wiki/`](../wiki/) (getting
+> started, features, configuration, commands, developers, troubleshooting). Estes guias em
+> português (01–15) são a documentação detalhada em PT-BR.
 
 ---
 
@@ -38,7 +42,7 @@ Text/Item/Block Display entities, pacotes vanilla de passageiros (montagem só n
 
 ## Início rápido (5 minutos)
 
-1. Coloque `LuckPerms` e `LPExtras-1.3.0.jar` na pasta `plugins/` e reinicie o servidor.
+1. Coloque `LuckPerms` e `LPExtras-1.4.0.jar` na pasta `plugins/` e reinicie o servidor.
 2. Entre no jogo como OP e digite **`/elp`**.
 3. Clique em **Visual** → escolha um grupo → **★ Aplicar preset** → escolha **Sword Sweep**.
 4. Clique em **◉ Pré-visualizar** — a tag animada aparece na sua frente por 15 segundos.

@@ -1,0 +1,75 @@
+name: Compatibility Report
+description: Report LPExtras compatibility with a Paper version, Java version or plugin
+title: "[Compatibility]: "
+labels: ["compatibility", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report how LPExtras behaves on a specific Paper version, Java version or alongside another
+        plugin. This helps us keep the version bridge accurate.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Briefly describe what you tested and the result (working / not working / partial).
+    validations:
+      required: true
+  - type: input
+    id: paper-version
+    attributes:
+      label: Paper version
+      description: The Paper build/version tested (e.g. 1.21.1-133, 26.3-272).
+      placeholder: 1.21.1-133
+    validations:
+      required: true
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      placeholder: 1.21.1
+    validations:
+      required: true
+  - type: input
+    id: java-version
+    attributes:
+      label: Java version
+      placeholder: 21.0.5
+    validations:
+      required: true
+  - type: input
+    id: lpextras-version
+    attributes:
+      label: LPExtras version
+      placeholder: 1.4.0
+    validations:
+      required: true
+  - type: input
+    id: luckperms-version
+    attributes:
+      label: LuckPerms version
+      placeholder: 5.5.93
+  - type: textarea
+    id: plugins
+    attributes:
+      label: Other plugins tested with
+      description: Plugins installed alongside LPExtras for this test.
+      placeholder: TAB 6.2.1, PlaceholderAPI 2.11.6
+    validations:
+      required: false
+  - type: textarea
+    id: result
+    attributes:
+      label: Result / observations
+      description: What worked, what did not, and any error messages.
+      render_shell: true
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste relevant log excerpts.
+      render_shell: true
+    validations:
+      required: false

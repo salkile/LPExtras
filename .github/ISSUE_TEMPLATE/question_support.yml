@@ -1,0 +1,55 @@
+name: Question / Support
+description: Ask a question about installing, configuring or using LPExtras
+title: "[Question]: "
+labels: ["question", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your question. Before opening this, check the [Wiki](https://github.com/salkile/LPExtras/tree/main/wiki)
+        and the [FAQ](https://github.com/salkile/LPExtras/blob/main/wiki/06-troubleshooting/04-faq.md) —
+        many questions are already answered there.
+
+        > Prefer quick how-to questions for the **Discussions → Questions & Answers** space. Use this
+        issue form when you need a structured, tracked answer.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What do you need help with?
+    validations:
+      required: true
+  - type: input
+    id: lpextras-version
+    attributes:
+      label: LPExtras version
+      placeholder: 1.4.0
+    validations:
+      required: true
+  - type: input
+    id: paper-version
+    attributes:
+      label: Paper version
+      placeholder: 1.21.1-133
+    validations:
+      required: true
+  - type: input
+    id: java-version
+    attributes:
+      label: Java version
+      placeholder: 21.0.5
+  - type: textarea
+    id: attempted
+    attributes:
+      label: What you have tried
+      description: Steps or configurations you have already tried.
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Any logs, screenshots or configuration relevant to the question.
+      render_shell: true
+    validations:
+      required: false

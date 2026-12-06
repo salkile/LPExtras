@@ -1,0 +1,26 @@
+name: Development
+description: Technical discussions about LPExtras development, architecture and compatibility
+title: "[Development] "
+labels: ["development"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Technical discussions about LPExtras development: architecture, the NMS/version bridge, the
+        panel system, the API, compatibility and performance. Keep it constructive and follow the
+        [Code of Conduct](../blob/main/CODE_OF_CONDUCT.md).
+  - type: textarea
+    id: topic
+    attributes:
+      label: Topic
+      description: What are you discussing?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Technical details, code snippets, or proposals.
+      render_shell: true
+    validations:
+      required: false

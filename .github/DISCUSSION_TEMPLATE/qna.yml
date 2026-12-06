@@ -1,0 +1,36 @@
+name: Questions & Answers
+description: Ask a question and get help from the community
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask your question here. Check the [Wiki](../tree/main/wiki) and the
+        [FAQ](../blob/main/wiki/06-troubleshooting/04-faq.md) first — many questions are already
+        answered.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What do you need help with?
+    validations:
+      required: true
+  - type: input
+    id: lpextras-version
+    attributes:
+      label: LPExtras version
+      placeholder: 1.4.0
+  - type: input
+    id: paper-version
+    attributes:
+      label: Paper version
+      placeholder: 1.21.1-133
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Configuration, steps tried, or logs that help answer your question.
+      render_shell: true
+    validations:
+      required: false

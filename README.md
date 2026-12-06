@@ -1,185 +1,358 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="LPExtras logo" width="220"/>
+
 # LPExtras
 
-> **Extensão visual e administrativa do LuckPerms para servidores Paper** — tags animadas por
-> grupo, gradientes contínuos, efeitos com itens/blocos/símbolos, **mobs visuais** e um painel
-> nativo (Dialogs do Paper), tudo **sem resource pack e sem mods no cliente**.
+**A visual and administrative extension for LuckPerms on Paper servers.**
 
-Desenvolvido por **tybakk (salkile)**.
+Animated group tags, continuous gradients, display-entity effects, visual mobs and a native
+admin panel — **no resource pack, no client-side mods.**
 
-O LPExtras **não substitui o LuckPerms**: toda operação de grupo, permissão, herança, prefixo ou
-peso é feita pela API oficial do LuckPerms. Não existe um "segundo sistema de permissões".
-Se você remover o LPExtras, seus dados do LuckPerms continuam exatamente iguais.
+**Paper 1.21 → 26.3 · one jar · LuckPerms**
+
+</div>
+
+<div align="center">
+
+![Version](https://img.shields.io/badge/version-1.4.0-7F5AF0?logo=maven&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Paper-2CB67D?logo=papermc&logoColor=white)
+![Java](https://img.shields.io/badge/Java-21%2B-ED8B00?logo=openjdk&logoColor=white)
+![LuckPerms](https://img.shields.io/badge/LuckPerms-required-7F5AF0?logo=luckperms&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Status](https://img.shields.io/badge/status-active%20development-brightgreen)
+
+[Documentation](#documentation) · [Installation](#installation) · [Releases](https://github.com/salkile/LPExtras/releases) · [Support](#support-and-community)
+
+</div>
 
 ---
 
-## Recursos
+## About LPExtras
 
-- **Tags animadas por grupo** do LuckPerms: acima da cabeça, no chat e na lista TAB, com a
-  **mesma animação** e **o mesmo relógio**, então as três ficam sincronizadas.
-- **Seguimento rígido**: a tag e os efeitos ficam presos à cabeça como um nametag vanilla, sem
-  atraso, balanço ou oscilação, mesmo voando ou correndo.
-- **Gradientes animados contínuos**: 9 modos (horizontal, vertical, diagonal, pulsante, reverso,
-  cíclico, por etapas, brilho e estático) com quantas cores quiser e ciclo contínuo.
-- **Efeitos com entidades de exibição**: itens reais, blocos em miniatura e símbolos (★ ✦ ❄ $ ⚡).
-- **13 movimentos**: estático, horizontal, vertical, orbital, pulsante, rotação, flutuante,
-  varredura (sweep), quique (bounce), circular, fade, espiral e queda (fall) — e você pode
-  registrar novos pela API.
-- **Mobs visuais**: entidades **Vanilla** (vacas, creepers, axolotes, Ender Dragon…) virtais
-  criadas via pacotes NMS — **sem AI, sem colisão e sem mods no cliente**. Catálogo de
-  82 (1.21.1) / 90 (26.3) mobs em 5 categorias, com comportamento, orientação, visibilidade,
-  variações (bebê/raça/cores) e animação própria.
-- **Painel `/elp`** com Dialogs nativos do Paper (formulários com campos, sliders, caixas de
-  seleção) e **fallback automático para menus de baú** em versões sem Dialog.
-- **Gerenciamento completo do LuckPerms**: grupos, jogadores, heranças, permissões, contextos.
-- **Inspetor de permissões**: de onde vem cada permissão, conflitos, duplicadas, negadas.
-- **12 presets** prontos + pacotes Natal e MAGNATA, com exportação/importação.
-- **Motor de desempenho**: relógio único com cache de quadros compartilhado, só anima o que
-  alguém está vendo e pausa sem observadores.
-- **Compatibilidade**: TAB (NEZNAMY), PlaceholderAPI, plugins de chat.
-- **Paper 1.21 até 26.3** com um único `.jar` (ponte de versão por reflexo).
+LPExtras is a **visual and administrative extension for [LuckPerms](https://luckperms.net/)** that
+runs on **Paper** servers. It takes the groups, permissions and prefixes you already manage in
+LuckPerms and turns them into **animated, synchronized visuals** — tags above the head, in chat and
+in the TAB list — without a resource pack and without any client-side mod.
 
-## Requisitos
+> **LPExtras does not replace LuckPerms.** Every group, permission, inheritance, prefix and weight
+> operation is performed through the official LuckPerms API. There is no "second permission system."
+> If you remove LPExtras, your LuckPerms data remains exactly as it was.
 
-- **Paper** (1.21 até 26.3).
-- **LuckPerms** (dependência obrigatória).
-- **Java 21+** (o Paper ≥26.1 exige Java 25).
-- **PlaceholderAPI** (opcional — habilita os placeholders `%lpextras_*%`).
-- **TAB** (opcional — integração com a lista TAB).
+Everything is rendered through **server-side packets** using Paper's native APIs (display entities,
+native Dialogs, scoreboard teams) and a reflection-based version bridge, so a **single jar** works
+from **Paper 1.21 through 26.3**.
 
-## Instalação
+**Developed by [tybakk (salkile)](https://github.com/salkile).**
 
-1. Coloque `LuckPerms` e `LPExtras-1.3.0.jar` na pasta `plugins/`.
-2. Reinicie o servidor (não use `/reload` na primeira instalação).
-3. Entre no jogo como OP e abra **`/elp`**.
+---
 
-## Início rápido (5 minutos)
+## Features
 
-1. Abra **`/elp` → Visual** → escolha um grupo → **★ Aplicar preset** → escolha **Sword Sweep**.
-2. Clique em **◉ Pré-visualizar** — a tag animada aparece na sua frente por 15 segundos.
-3. Pronto: todos os jogadores daquele grupo agora têm a tag animada acima da cabeça, no chat e
-   na lista TAB.
+- **Animated group tags** — tags above the head, in chat and in the TAB list, all running the
+  **same animation** on the **same clock**, so the three stay perfectly synchronized.
+- **Rigid follow** — tags and effects are mounted on the player client-side like a vanilla nametag:
+  no delay, sway or oscillation, even while flying or running.
+- **Continuous animated gradients** — 9 modes (horizontal, vertical, diagonal, pulsing, reverse,
+  cyclic, stepped, glow and static) with any number of colors and a continuous cycle.
+- **Display-entity effects** — real items, miniature blocks and symbols (★ ✦ ❄ $ ⚡) rendered as
+  native display entities attached to the player.
+- **13 movement types** — static, horizontal, vertical, orbital, pulsing, rotation, float, sweep,
+  bounce, circular, fade, spiral and fall. **Register your own through the API.**
+- **Visual mobs** — virtual **Vanilla** entities (cows, creepers, axolotes, the Ender Dragon…)
+  spawned via NMS packets: **no AI, no collision, no client mods.** Catalog of **82 (1.21.1) /
+  90 (26.3)** mobs across 5 categories, with behavior, orientation, visibility, variants
+  (baby / breed / colors) and its own animation.
+- **`/elp` panel** — native Paper Dialogs (forms with fields, sliders, selections) with an
+  **automatic fallback to chest menus** on versions without the Dialog API.
+- **Full LuckPerms management** — groups, players, inheritances, permissions, contexts.
+- **Permission inspector** — where each permission comes from, conflicts, duplicates, denials.
+- **Ready-made presets** — 12 bundled presets plus Christmas and MAGNATA packs, with export and import.
+- **Performance engine** — a single shared frame clock, animates only what someone is watching,
+  and pauses when there are no observers.
+- **Compatibility** — TAB (NEZNAMY), PlaceholderAPI and third-party chat plugins.
+- **Paper 1.21 → 26.3** with a **single jar** (reflection-based version bridge).
 
-Para conferir se está tudo certo, rode pelo console:
+---
 
-```
+## Visual showcase
+
+LPExtras renders everything server-side through packets. Below are the areas users typically
+demonstrate. **Placeholders are reserved for real screenshots/GIFs** — capture them on your own
+server to show your exact setup.
+
+> Capture these on your server and drop the images into `assets/screenshots/` to complete the
+> showcase. Each slot maps to a documented feature.
+
+| Feature | Screenshot slot | Notes |
+|---|---|---|
+| Animated tags | `assets/screenshots/animated-tags.png` | Tag above the head with a running gradient |
+| Gradients | `assets/screenshots/gradients.png` | The 9 gradient modes in action |
+| Visual effects | `assets/screenshots/effects.png` | Items, blocks and symbols attached to the tag |
+| Visual mobs | `assets/screenshots/mobs.png` | A visual mob next to the tag |
+| Admin panel | `assets/screenshots/panel.png` | The `/elp` panel |
+| Group management | `assets/screenshots/groups.png` | LuckPerms group editor |
+| Permission inspector | `assets/screenshots/inspector.png` | Permission trace / conflicts |
+| Presets | `assets/screenshots/presets.png` | Preset picker and preview |
+
+> No placeholder or fabricated screenshots are included. Add real captures to fill the showcase.
+
+---
+
+## Installation
+
+1. Place **LuckPerms** and **`LPExtras-1.4.0.jar`** into your server's `plugins/` folder.
+2. Restart the server (do **not** use `/reload` on a first install).
+3. In-game, OP yourself and open **`/elp`**.
+
+### Quick start (5 minutes)
+
+1. Open **`/elp` → Visual** → pick a group → **★ Apply preset** → choose **Sword Sweep**.
+2. Click **◉ Preview** — the animated tag appears in front of you for 15 seconds.
+3. Done: every player in that group now has the animated tag above the head, in chat and in the
+   TAB list.
+
+To verify everything is working, run from the console:
+
+```bash
 elp debug selftest
 ```
 
-## Comandos
+---
 
-| Comando | Descrição |
+## Requirements & compatibility
+
+| Requirement | Notes |
 |---|---|
-| `/elp` | Painel principal (grupos, jogadores, heranças, visual, configurações) |
-| `/elp reload` | Recarregar o plugin |
-| `/elp preview` | Pré-visualizar a tag/animação |
-| `/elp debug [player]` | Informações de debug e desempenho |
-| `/elp trace <perm>` | Rastrear de onde vem uma permissão |
-| `/elp effects` | O jogador liga/desliga os efeitos para si |
-| `/elp preset list` | Listar presets |
+| **Paper** | 1.21 → 26.3 (single jar) |
+| **LuckPerms** | Required dependency |
+| **Java 21+** | Paper ≥ 26.1 requires **Java 25** |
+| **PlaceholderAPI** | Optional — enables `%lpextras_*%` placeholders |
+| **TAB** | Optional — TAB list and nametag integration |
+
+### Version bridge
+
+The NMS packet layer is **per-version**, resolved by reflection at startup with automatic fallbacks:
+
+- **`EntityPositionSyncPacket`** (`ClientboundEntityPositionSyncPacket.of`) on **1.21.2+**.
+- **`TeleportEntityPacket`** (`ClientboundTeleportEntityPacket`) on **1.21.0–1.21.1**.
+- **`PlayerTeam.setColor`**: `Optional<TeamColor>` on **26.x** / `ChatFormatting` on **1.21.x**.
+
+A single `.jar` works from **Paper 1.21 to 26.3**.
+
+---
+
+## Configuration
+
+| File | Purpose |
+|---|---|
+| `config.yml` | Main configuration (engine, interface, chat, tablist, compatibility) |
+| `visuals.yml` | Per-group visual profile (edited via `/elp → Visual`) |
+| `presets.yml` | Presets (templates) of tags + effects |
+
+Key settings in `config.yml`:
+
+```yaml
+interface:
+  mode: AUTO          # AUTO | DIALOG | CHEST
+  page-size: 24
+
+visual:
+  enabled: true
+  group-selection: HIGHEST_WEIGHT   # HIGHEST_WEIGHT | PRIMARY
+  nametag:
+    mode: ABOVE       # ABOVE | REPLACE | OFF
+    show-own: false
+  client-mount: true  # rigid follow (client-side mount)
+  view-distance: 48
+  mobs:
+    enabled: true
+    packets: true
+    max-per-player: 4
+```
+
+Full configuration reference: [Wiki → Configuration](wiki/03-configuration.md).
+
+---
+
+## Commands & permissions
+
+### Commands
+
+| Command | Description |
+|---|---|
+| `/elp` | Main panel (groups, players, inheritances, visual, settings) |
+| `/elp reload` | Reload the plugin |
+| `/elp preview` | Preview the tag/animation |
+| `/elp debug [player]` | Debug and performance information |
+| `/elp trace <perm>` | Trace where a permission comes from |
+| `/elp effects` | The player toggles effects for themselves |
+| `/elp preset list` | List presets |
 
 Aliases: `/lpextras`, `/lpx`.
 
-## Permissões principais
+### Key permissions
 
-| Permissão | Descrição | Padrão |
+| Permission | Description | Default |
 |---|---|---|
-| `lpextras.admin` | Acesso total (agrupa todas as abaixo) | op |
-| `lpextras.use` | Abrir o `/elp` | op |
-| `lpextras.visual` | Tag Studio / editor visual | op |
-| `lpextras.mobs` | Configurar mobs visuais | op |
-| `lpextras.mobs.see` | Ver mobs visuais de outros | op |
-| `lpextras.toggle` | O jogador liga/desliga efeitos para si | todos |
+| `lpextras.admin` | Full access (groups all below) | op |
+| `lpextras.use` | Open `/elp` | op |
+| `lpextras.visual` | Tag Studio / visual editor | op |
+| `lpextras.mobs` | Configure visual mobs | op |
+| `lpextras.mobs.see` | See other players' visual mobs | op |
+| `lpextras.toggle` | Toggle effects for yourself | all |
 
-Veja o [`plugin.yml`](src/main/resources/plugin.yml) para a lista completa.
+See [`plugin.yml`](src/main/resources/plugin.yml) for the complete list.
 
-## Configuração
+---
 
-- `config.yml` — configuração geral (motor, interface, chat, tablist, compatibilidade).
-- `visuals.yml` — perfil visual de cada grupo (editado pelo `/elp → Visual`).
-- `presets.yml` — presets (modelos) de tag + efeitos.
+## Integrations
 
-## Compatibilidade de versões
+- **LuckPerms** (required) — groups, permissions and prefixes.
+- **PlaceholderAPI** (optional) — enables `%lpextras_tag%`, `%lpextras_name%`, `%lpextras_group%`,
+  `%lpextras_color%`, `%lpextras_mode%`, and more.
+- **TAB / NEZNAMY** (optional) — animated TAB list and nametag via placeholders.
+- **Chat plugins** — compatible with third-party chat formatting.
 
-A camada de pacotes NMS é **por versão**, resolvida por reflexo na inicialização com fallbacks
-automáticos:
+See [Wiki → Integrations](wiki/08-integrations.md).
 
-- **`EntityPositionSyncPacket`** (`ClientboundEntityPositionSyncPacket.of`) em **1.21.2+**.
-- **`TeleportEntityPacket`** (`ClientboundTeleportEntityPacket`) em **1.21.0–1.21.1**.
-- **`PlayerTeam.setColor`**: `Optional<TeamColor>` em **26.x** / `ChatFormatting` em **1.21.x**.
+---
 
-Um único `.jar` funciona do **Paper 1.21 até 26.3**.
+## Developer API
 
-## Construindo
+LPExtras exposes a public API for other plugins, also available through the Bukkit `ServicesManager`.
 
-Requer **JDK 21** e **Maven**:
+```java
+LPExtrasAPI api = LPExtrasAPI.get();
 
-```bash
-mvn -DskipTests package
+// Register a custom movement, usable by any effect via its id
+api.registerMovement("ZIGZAG", (phase, dist, f) -> {
+    f.sx = dist * (2 * phase - 1);
+});
+
+// Read and edit a group's visual profile
+VisualProfile vp = api.getOrCreateProfile("VIP");
+Component tag = api.renderTag(player);
+api.save();
 ```
 
-O jar gerado fica em `target/LPExtras-1.3.0.jar`.
+**API methods:**
 
-Para validar a compatibilidade binária contra uma versão do Paper:
+- `registerMovement(String id, MovementFunction fn)` / `unregisterMovement(String id)`
+- `movements()` — list of registered movement ids
+- `getProfile(String group)` / `getOrCreateProfile(String group)` / `getProfiles()`
+- `save()` — persist `visuals.yml` and rebuild animations
+- `getActiveGroup(Player)` — the group whose visual is active for a player
+- `renderTag(Player)` — the current tag frame (gradient frozen at the current instant)
+- `refresh(Player)` / `refreshAll()` — force an animation refresh
+- `preview(Player, String group)` / `openPanel(Player)`
 
-```bash
-java tools/BinaryCompatCheck.java target/LPExtras-1.3.0.jar "<classpath da paper-api>"
-```
+Full reference: [Wiki → Developers](wiki/07-developers.md) and [`docs/12-api.md`](docs/12-api.md).
 
-## Documentação
+---
 
-A documentação completa está na pasta [`docs/`](docs/) e no arquivo [`LPExtras-docs.zip`](LPExtras-docs.zip):
+## Documentation
 
-| # | Documento |
-|---|---|
-| 1 | Instalação |
-| 2 | Configuração |
-| 3 | Comandos e permissões |
-| 4 | Painel /elp |
-| 5 | Editor visual (Tag Studio) |
-| 6 | Gradientes |
-| 7 | Efeitos e movimentos |
-| 8 | Presets |
-| 9 | Inspetor de permissões |
-| 10 | Compatibilidade |
-| 11 | Desempenho |
-| 12 | API para desenvolvedores |
-| 13 | Solução de problemas |
-| 14 | Testes e compatibilidade de versões |
-| 15 | Mobs visuais |
+The documentation is organized into two layers: a **full English Wiki** and the original
+**Portuguese guides**.
 
-## Estrutura do projeto
+### Wiki (English)
 
-```
-LPExtras/
-├── pom.xml                  build Maven
-├── README.md
-├── LICENSE
-├── docs/                    documentação (Markdown)
-├── tools/
-│   └── BinaryCompatCheck.java   verificador de compatibilidade binária
-└── src/main/
-    ├── java/dev/lpextras/
-    │   ├── LPExtrasPlugin.java  ponto de entrada
-    │   ├── engine/              motor de animação, rig, âncoras, pacotes NMS, mobs
-    │   ├── visual/              specs de efeito, catálogo/mob, gradientes, movimentos
-    │   ├── menu/                menus nativos (Dialog) + editor de mobs
-    │   ├── gui/                 painéis, Dialog, render de baú
-    │   ├── hook/                hooks PlaceholderAPI
-    │   ├── command/             /elp e autotestes
-    │   ├── listener/            eventos de jogador
-    │   ├── api/                 API pública
-    │   └── util/                utilidades
-    └── resources/
-        ├── plugin.yml
-        ├── config.yml
-        ├── visuals.yml
-        └── presets.yml
-```
+- **Getting Started** — [Welcome](wiki/01-getting-started/00-welcome.md) ·
+  [Installation](wiki/01-getting-started/01-installation.md) ·
+  [Requirements](wiki/01-getting-started/02-requirements.md) ·
+  [First Steps](wiki/01-getting-started/03-first-steps.md)
+- **Features** — [Animated Tags](wiki/02-features/01-animated-tags.md) ·
+  [Gradients](wiki/02-features/02-gradients.md) ·
+  [Visual Effects](wiki/02-features/03-visual-effects.md) ·
+  [Visual Mobs](wiki/02-features/04-visual-mobs.md) ·
+  [Animations](wiki/02-features/05-animations.md) ·
+  [Presets](wiki/02-features/06-presets.md) ·
+  [Administration Panel](wiki/02-features/07-admin-panel.md) ·
+  [Permission Inspector](wiki/02-features/08-permission-inspector.md)
+- **Configuration** — [Main Configuration](wiki/03-configuration/01-main.md) ·
+  [Visual Configuration](wiki/03-configuration/02-visual.md) ·
+  [Effects Configuration](wiki/03-configuration/03-effects.md) ·
+  [Presets Configuration](wiki/03-configuration/04-presets.md) ·
+  [Performance Settings](wiki/03-configuration/05-performance.md)
+- **Commands** — [Commands Reference](wiki/04-commands/01-commands.md) ·
+  [Permissions Reference](wiki/04-commands/02-permissions.md) ·
+  [Placeholders](wiki/04-commands/03-placeholders.md)
+- **Developers** — [API Overview](wiki/05-developers/01-api-overview.md) ·
+  [Getting Started with the API](wiki/05-developers/02-api-getting-started.md) ·
+  [Custom Animations](wiki/05-developers/03-custom-animations.md) ·
+  [Integration Examples](wiki/05-developers/04-integration-examples.md)
+- **Troubleshooting** — [Common Issues](wiki/06-troubleshooting/01-common-issues.md) ·
+  [Compatibility Problems](wiki/06-troubleshooting/02-compatibility.md) ·
+  [Debugging](wiki/06-troubleshooting/03-debugging.md) ·
+  [FAQ](wiki/06-troubleshooting/04-faq.md)
 
-## Autor
+### Portuguese guides
 
-Desenvolvido por **tybakk (salkile)**.
+The original guides (01–15) live in [`docs/`](docs/). See [`docs/README.md`](docs/README.md)
+for the index.
 
-## Licença
+---
 
-Este projeto está distribuído sob a licença MIT — veja o arquivo [`LICENSE`](LICENSE).
+## FAQ
+
+**Does LPExtras replace LuckPerms?**
+No. It is an extension. All group/permission/prefix operations go through the official LuckPerms API.
+
+**Does it need a resource pack or client mod?**
+No. Everything is rendered server-side through packets.
+
+**Which Paper versions are supported?**
+Paper **1.21 through 26.3**, with a single jar. Paper ≥ 26.1 requires Java 25.
+
+**Does it support Folia?**
+No. `folia-supported: false` in `plugin.yml`.
+
+**Does it work on Spigot/Bukkit/Fabric?**
+No. It is compiled against the Paper API and uses Paper-only classes (Dialogs, registry events).
+
+**Is client-side mount safe for teleports?**
+Yes. The mount is client-side, so inter-world teleports, portals and `/tp` from other plugins are
+not affected. See [Wiki → Troubleshooting](wiki/06-troubleshooting/01-common-issues.md).
+
+More questions: [Wiki → FAQ](wiki/06-troubleshooting/04-faq.md).
+
+---
+
+## Support & community
+
+- **Issues** — bug reports, feature requests and compatibility reports:
+  [Open an issue](https://github.com/salkile/LPExtras/issues)
+- **Discussions** — questions, ideas and community showcases:
+  [LPExtras Discussions](https://github.com/salkile/LPExtras/discussions)
+- **Documentation** — the [Wiki](wiki/) and [`docs/`](docs/) folders.
+
+See [`SUPPORT.md`](SUPPORT.md) for support channels and expectations.
+
+---
+
+## Contributing
+
+Contributions are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) and the
+[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) before opening a pull request.
+
+1. Fork the repository and create a branch.
+2. Make your change (code, tests, or documentation).
+3. Verify it compiles and the self-test passes.
+4. Open a pull request using the template.
+
+---
+
+## Credits & license
+
+**Developed by [tybakk (salkile)](https://github.com/salkile).**
+
+LPExtras is released under the **MIT License** — see [`LICENSE`](LICENSE).
+
+LPExtras extends **[LuckPerms](https://luckperms.net/)** and runs on **[Paper](https://papermc.io/)**.
+
+<div align="center">
+
+**LPExtras** — visual and administrative extension for LuckPerms on Paper.
+
+</div>

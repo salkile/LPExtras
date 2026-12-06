@@ -6,7 +6,7 @@
 
     <groupId>dev.lpextras</groupId>
     <artifactId>LPExtras</artifactId>
-    <version>1.3.0</version>
+    <version>1.4.0</version>
     <packaging>jar</packaging>
     <name>LPExtras</name>
     <description>Extensão visual e administrativa do LuckPerms para Paper 1.21 até 26.3 (tags, gradientes, efeitos, mobs e menus Dialog nativos)</description>
