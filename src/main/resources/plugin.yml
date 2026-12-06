@@ -3,8 +3,9 @@ version: '${project.version}'
 main: dev.lpextras.LPExtrasPlugin
 api-version: '1.21'
 description: Extensão visual e administrativa do LuckPerms (tags animadas, gradientes, efeitos, mobs visuais e painéis nativos).
-authors: [LPExtras]
-website: https://github.com/lpextras
+authors: [tybakk, salkile]
+website: https://github.com/salkile/LPExtras
+donation-url: https://github.com/salkile/LPExtras
 depend: [LuckPerms]
 softdepend: [PlaceholderAPI, TAB]
 folia-supported: false
