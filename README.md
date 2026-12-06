@@ -171,7 +171,7 @@ visual:
     max-per-player: 4
 ```
 
-Full configuration reference: [Wiki → Configuration](wiki/03-configuration.md).
+Full configuration reference: [Wiki → Configuration](wiki/03-configuration/01-main.md).
 
 ---
 
@@ -214,7 +214,7 @@ See [`plugin.yml`](src/main/resources/plugin.yml) for the complete list.
 - **TAB / NEZNAMY** (optional) — animated TAB list and nametag via placeholders.
 - **Chat plugins** — compatible with third-party chat formatting.
 
-See [Wiki → Integrations](wiki/08-integrations.md).
+See [Wiki → Placeholders & Integrations](wiki/04-commands/03-placeholders.md).
 
 ---
 
@@ -247,7 +247,7 @@ api.save();
 - `refresh(Player)` / `refreshAll()` — force an animation refresh
 - `preview(Player, String group)` / `openPanel(Player)`
 
-Full reference: [Wiki → Developers](wiki/07-developers.md) and [`docs/12-api.md`](docs/12-api.md).
+Full reference: [Wiki → Developers](wiki/05-developers/01-api-overview.md) and [`docs/12-api.md`](docs/12-api.md).
 
 ---
 
