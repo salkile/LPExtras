@@ -36,8 +36,13 @@ public final class MobMenus {
         m.plugin.saveVisuals();
     }
 
-    /** Catálogo de categorias + busca. */
+    /** Catálogo de categorias + busca. Estado (categoria, busca, página) é mantido nos parâmetros e
+        o painel é reconstruído e reexibido a cada alteração. */
     void openPick(Player p, String group, int idx) {
+        openPick(p, group, idx, null, "", 0);
+    }
+
+    void openPick(Player p, String group, int idx, MobCatalog.Category category, String query, int page) {
         VisualProfile vp = m.plugin.profiles().getOrCreate(group);
         if (idx < 0 || idx >= vp.effects.size()) {
             m.visual.openEffects(p, group);
@@ -45,29 +50,35 @@ public final class MobMenus {
         }
         EffectSpec e = vp.effects.get(idx);
         MobSpec mob = e.mob;
+        MobCatalog.Category cat = category != null ? category : currentCategory(mob.entityType);
+
         Panel panel = Panel.of("<light_purple>Mobs <dark_gray>•</dark_gray> <white>" + Text.esc(group));
         panel.line("<gray>Escolha o mob. O catálogo é dinâmico — mostra apenas as criaturas disponíveis na versão do servidor.");
         panel.line("<dark_gray>São visuais: sem IA, colisão, dano ou drops.");
 
-        // busca
-        panel.text("q", "Pesquisar (nome ou ID)", "", 40);
+        // busca (o valor atual é o inicial, para o jogador editar)
+        panel.text("q", "Pesquisar (nome ou ID)", query, 40);
         // categorias
         List<Panel.Option> cats = new ArrayList<>();
         for (MobCatalog.Category c : MobCatalog.Category.values()) {
             cats.add(Panel.opt(c.name(), "<white>" + c.label + " <dark_gray>- " + c.description));
         }
-        panel.option("cat", "Categoria", cats, currentCategory(mob.entityType).name());
+        panel.option("cat", "Categoria", cats, cat.name());
 
-        renderMobs(panel, group, idx, mob.entityType, "", 0);
+        // lista paginada da categoria/busca atuais
+        renderMobs(panel, group, idx, mob.entityType, cat, query, page);
 
+        // aplica a busca/filtros atuais (lê os valores do painel e reconstrói)
+        panel.button("<aqua>🔍 Pesquisar / Filtrar</aqua>", "<gray>Aplica a busca e a categoria selecionadas",
+                Material.COMPASS, (pl, v) -> openPick(pl, group, idx, parseCategory(v.option("cat")), v.text("q"), 0));
         panel.button("<green><b>✔ Configurar este mob</b>", null, Material.LIME_DYE, (pl, v) -> openEditor(pl, group, idx));
         panel.back((pl, v) -> m.visual.openEffects(pl, group));
         m.show(p, panel);
     }
 
     /** Renderiza a lista paginada de mobs da categoria/busca atual. */
-    private void renderMobs(Panel panel, String group, int idx, String currentMob, String query, int page) {
-        List<MobCatalog.Entry> list = MobCatalog.search(currentCategory(currentMob), query);
+    private void renderMobs(Panel panel, String group, int idx, String currentMob, MobCatalog.Category cat, String query, int page) {
+        List<MobCatalog.Entry> list = MobCatalog.search(cat, query);
         int size = m.plugin.settings().pageSize;
         int pages = Math.max(1, (list.size() + size - 1) / size);
         int cur = Math.max(0, Math.min(page, pages - 1));
@@ -79,15 +90,26 @@ public final class MobMenus {
                     en.icon(), (pl, v) -> select(pl, group, idx, en.id()));
         }
         if (cur > 0) panel.button("<yellow>◀ Página anterior", null, Material.SPECTRAL_ARROW,
-                (pl, v) -> renderMobs(panel, group, idx, currentMob, v.text("q"), cur - 1));
+                (pl, v) -> openPick(pl, group, idx, parseCategory(v.option("cat")), v.text("q"), cur - 1));
         if (cur < pages - 1) panel.button("<yellow>Próxima página ▶", null, Material.SPECTRAL_ARROW,
-                (pl, v) -> renderMobs(panel, group, idx, currentMob, v.text("q"), cur + 1));
+                (pl, v) -> openPick(pl, group, idx, parseCategory(v.option("cat")), v.text("q"), cur + 1));
         if (pages > 1) panel.line("<dark_gray>Página " + (cur + 1) + " de " + pages + " · " + list.size() + " mobs");
+        else panel.line("<dark_gray>" + list.size() + " mob(s) nesta categoria");
     }
 
     private MobCatalog.Category currentCategory(String entityType) {
         MobCatalog.Entry en = MobCatalog.get(entityType);
         return en != null ? en.category() : MobCatalog.Category.ANIMALS;
+    }
+
+    /** Converte o id da opção de categoria de volta para o enum (com fallback seguro). */
+    private MobCatalog.Category parseCategory(String id) {
+        if (id == null || id.isBlank()) return MobCatalog.Category.ANIMALS;
+        try {
+            return MobCatalog.Category.valueOf(id);
+        } catch (IllegalArgumentException ex) {
+            return MobCatalog.Category.ANIMALS;
+        }
     }
 
     private void select(Player p, String group, int idx, String mobId) {

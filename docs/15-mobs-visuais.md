@@ -66,8 +66,10 @@ item/bloco/símbolo. Para adicionar um mob a uma tag:
 1. Abra **`/elp` → Visual** → selecione o grupo → **Efeitos**.
 2. Adicione um efeito do tipo **Mob**.
 3. No **catálogo de mobs**, escolha uma categoria (Animais, Passivas especiais, Criaturas
-   neutras, Criaturas hostis, Criaturas especiais) e selecione o mob.
-4. Ajuste as opções do editor (veja abaixo) e **Salvar**.
+   neutras, Criaturas hostis, Criaturas especiais), use a **busca** (nome ou ID) para
+   filtrar e navegue pelas **páginas** até encontrar o mob.
+4. Selecione o mob — ele pode estar em qualquer página ou categoria.
+5. Ajuste as opções do editor (veja abaixo) e **Salvar**.
 
 O mob aparecerá ao lado da tag, sincronizado com a animação.
 
@@ -86,6 +88,11 @@ em **5 categorias**:
 
 O catálogo só inclui **entidades spawneáveis** — aquelas que o Minecraft permite criar via
 `World#createEntity`, garantindo que o mob virtual seja criado sem erro.
+
+No menu de seleção, o catálogo conta com **busca por nome ou ID**, separação por **categorias**
+e **paginação** completa — todos os mobs da categoria (e da busca) são acessíveis, não apenas
+os da primeira página. A busca, as categorias e a paginação funcionam juntos e a seleção pode
+ser feita em qualquer página.
 
 ## Editor do mob (opções)
 

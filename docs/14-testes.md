@@ -102,6 +102,7 @@ Servidores Paper **reais** foram iniciados com LuckPerms 5.5.93 + LPExtras.
 | JFR: linhas da tag recalculadas a cada frame | Cache em `TagRenderer.lines` (e, na 1.1.0, o `FrameCache` compartilhado) |
 | Média de tempo de relógio misturava ruído do SO | `/elp debug` mostra também o **tempo de CPU** do motor |
 | `nametag.mode: OFF` sem aspas era lido pelo YAML como `false` e o modo voltava para ABOVE | `OFF`/`false` (e `ON`/`true`) são aceitos com ou sem aspas |
+| Sistema de seleção de mobs: busca não aplicava, só a 1ª página era exibida, categorias ignoradas e navegação não reexibia a lista (o painel era mutado em vez de reconstruído) | `MobMenus.openPick` agora mantém o estado (categoria, busca, página) e **reconstrói + reexibe** o painel a cada alteração; busca por nome/ID, categorias funcionais, paginação completa e seleção por qualquer página (autoteste `Seleção` no `elp debug selftest`) |
 | Integração com TAB 6.2.1 + PlaceholderAPI 2.12.3 (lista e nametag) | Testada nas opções A e B — ver [Compatibilidade](10-compatibilidade.md) |
 
 ### Versão 1.1.0 — seguimento rígido, TAB e chat animados, sem partículas

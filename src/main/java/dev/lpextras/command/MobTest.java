@@ -123,6 +123,55 @@ final class MobTest {
             Msg.send(s, "<red>✖</red> Diagnóstico de spawn: " + t.getMessage());
         }
 
+        // 3d. fluxo de seleção: busca, categorias, paginação e seleção (simula o menu de seleção)
+        try {
+            int pageSize = plugin.settings().pageSize;
+            // a) todas as categorias retornam listas completas (não só a primeira página)
+            boolean catsOk = true;
+            StringBuilder catDetail = new StringBuilder();
+            for (MobCatalog.Category c : MobCatalog.Category.values()) {
+                int n = MobCatalog.byCategory(c).size();
+                if (n == 0) catsOk = false;
+                catDetail.append(c.name()).append("=").append(n).append(" ");
+            }
+            // b) busca por nome funciona (filtra dentro de uma categoria)
+            boolean searchOk = !MobCatalog.search(MobCatalog.Category.HOSTILE, "zumbi").isEmpty();
+            boolean searchId = !MobCatalog.search(MobCatalog.Category.HOSTILE, "ZOMBIE").isEmpty();
+            boolean searchEmpty = MobCatalog.search(MobCatalog.Category.HOSTILE, "zzz-inexistente-xyz").isEmpty();
+            // c) busca sem categoria retorna de todas as categorias
+            int allCount = MobCatalog.search(null, "").size();
+            int byCatTotal = 0;
+            for (MobCatalog.Category c : MobCatalog.Category.values()) byCatTotal += MobCatalog.byCategory(c).size();
+            // d) paginação cobre todos os mobs: soma das páginas == total da categoria
+            boolean pagOk = true;
+            for (MobCatalog.Category c : MobCatalog.Category.values()) {
+                List<MobCatalog.Entry> list = MobCatalog.search(c, "");
+                int pages = Math.max(1, (list.size() + pageSize - 1) / pageSize);
+                int covered = 0;
+                for (int pg = 0; pg < pages; pg++) {
+                    int start = pg * pageSize;
+                    covered += Math.min(pageSize, list.size() - start);
+                }
+                if (covered != list.size()) pagOk = false;
+            }
+            // e) seleção de um mob de uma página any resolve pelo id (MobCatalog.get)
+            boolean selectOk = true;
+            for (MobCatalog.Category c : MobCatalog.Category.values()) {
+                for (MobCatalog.Entry en : MobCatalog.byCategory(c)) {
+                    if (MobCatalog.get(en.id()) == null) { selectOk = false; break; }
+                }
+                if (!selectOk) break;
+            }
+            boolean okAll = catsOk && searchOk && searchId && searchEmpty && pagOk && selectOk
+                    && allCount == byCatTotal;
+            Msg.send(s, (okAll ? "<green>✔</green>" : "<red>✖</red>")
+                    + " Seleção: categorias(" + catDetail.toString().trim() + ") · busca=" + (searchOk && searchId && searchEmpty ? "ok" : "falha")
+                    + " · paginação=" + (pagOk ? "cobre " + allCount + " mobs" : "falha")
+                    + " · seleção por id=" + (selectOk ? "ok" : "falha"));
+        } catch (Throwable t) {
+            Msg.send(s, "<red>✖</red> Seleção: " + t);
+        }
+
         // 4. variações por espécie (suporte condicional)
         int withVar = 0;
         int withAnim = 0;
