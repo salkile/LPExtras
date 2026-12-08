@@ -5,8 +5,9 @@ preview it, export it, or import it from a file.
 
 ## Bundled presets
 
-LPExtras ships with **12 ready-made presets**, plus **Christmas** and **MAGNATA** packs. Examples
-include Sword Sweep, member gradients and festive themes.
+LPExtras ships with **24 ready-made presets** built into `presets.yml` — visual themes (Sword
+Sweep, Aurora, Neon…), lightweight member styles, and staff/rank styles. List them with a colored
+preview in chat via `/elp preset list`.
 
 ## Applying a preset
 

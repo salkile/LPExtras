@@ -29,7 +29,7 @@ Text/Item/Block Display entities, pacotes vanilla de passageiros (montagem só n
 | 5 | [Editor visual (Tag Studio)](05-editor-visual.md) | Criar uma tag animada do zero, pré-visualizar, copiar e resetar |
 | 6 | [Gradientes](06-gradientes.md) | Os 9 modos de gradiente, cores, ciclo, espalhamento e sincronização |
 | 7 | [Efeitos e movimentos](07-efeitos-movimentos.md) | Item, Bloco, Símbolo; os 13 movimentos; seguimento rígido |
-| 8 | [Presets](08-presets.md) | Os presets incluídos (12 embutidos + Natal/MAGNATA), aplicar, criar, exportar e importar |
+| 8 | [Presets](08-presets.md) | Os 24 presets incluídos, aplicar, criar, exportar e importar |
 | 9 | [Inspetor de permissões](09-inspetor-permissoes.md) | "De onde vem essa permissão?", conflitos, duplicadas, negadas |
 | 10 | [Compatibilidade](10-compatibilidade.md) | TAB, PlaceholderAPI, plugins de chat, nametags, ViaVersion |
 | 11 | [Desempenho](11-desempenho.md) | Como o motor economiza recursos e como ajustar |
@@ -84,9 +84,9 @@ animação (cria entidades reais por alguns segundos e as remove). Resultado esp
   grupo principal, histórico) — tudo pela API oficial.
 - **Inspetor de permissões**: de onde vem cada permissão, conflitos, duplicadas, negadas,
   busca por prefixo e por plugin.
-- **12 presets** prontos (Sword Sweep, Snowfall, Aurora, Neon, Eclipse, Fire Trail, Void, Pulse,
-  Rainbow, Golden Orbit, Membro Verde, Membro Leve), mais os pacotes Natal e MAGNATA, com
-  exportação/importação de presets.
+- **24 presets** prontos (Sword Sweep, Snowfall, Aurora, Neon, Eclipse, Fire Trail, Void, Pulse,
+  Rainbow, Golden Orbit, Membro Verde, Membro Leve e mais temas de membro/funcionário/rank),
+  com exportação/importação de presets.
 - **Motor de desempenho**: relógio único com cache de quadros compartilhado (tag, TAB, chat e
   placeholders), TAB por quadros enviado só quando muda, nenhum teleporte por tick, só anima o que
   alguém está vendo e pausa sem observadores.

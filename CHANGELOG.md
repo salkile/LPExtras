@@ -16,6 +16,8 @@ The first public, fully-documented release of LPExtras.
   page or category.
 - **Selection self-test** — `elp debug selftest` now verifies the mob selection flow (categories,
   search, pagination coverage, selection by id).
+- **Unit tests (JUnit 5)** — cover the pure logic (`Durations`, `Text`, gradients, movements,
+  `MobSpec` parsing) and run in CI via `mvn verify`, alongside the runtime self-tests.
 - **Complete documentation** — English Wiki covering getting started, features, configuration,
   commands, developers and troubleshooting, alongside the Portuguese guides.
 - **Repository tooling** — issue templates, pull request template, contributing guide, code of
@@ -28,11 +30,30 @@ The first public, fully-documented release of LPExtras.
   so the search never applied, only the first page was shown, categories were ignored and
   navigation did not refresh the list. `MobMenus.openPick` now keeps the state (category, query,
   page) and rebuilds + re-shows the panel on every change.
+- **Mob visibility option was inert** — `MobSpec.Visibility` was configurable in the editor but the
+  renderer ignored it. `MobRender.canSee` now applies the rule (server default / others / self /
+  permission) per viewer in `Rig.setVisible`.
+- **Mob permissions not enforced** — `lpextras.mobs` now gates the mob catalog/editor, and
+  `lpextras.mobs.see` gates the `PERMISSION` visibility mode.
+- **Self-test could report false success** — `MobTest` failures were not propagated to `SelfTest`
+  (the final result counted the mob stage as passed regardless). `MobTest.run` now returns the
+  failure count and `SelfTest` aggregates it; the final result is `AUTOTESTE OK` only when every
+  stage passes.
+- **Debug mode** — `/elp debug` now reports the mob system state (availability, packets sent,
+  permissions) and the per-player diagnostic shows the mob count and visibility rules.
+- **Code cleanup** — removed dead code (`MobVariants.isColorable`, unused `Colorable` import),
+  a redundant branch in `LPService.trace`, a confusing unit mix in `TagStyle.phase`, and a
+  redundant computation in `MobVariants.periodicEvent`.
+- **Documentation** — corrected the preset count (24 bundled, not 12), removed references to
+  non-existent packs/files, fixed the `material`/`text` example, and removed the obsolete
+  `LPExtras-docs.zip` archive.
 
 ### Changed
 
 - Project version bumped to **1.4.0**.
 - Repository reorganized for a professional, contribution-ready presentation.
+- EgoCraft branding removed from current plugin defaults (Gradient Studio default name, the
+  `supremo` visual profile and the `rank_supremo`/`rank_plus` presets).
 
 ## [1.3.0]
 
@@ -83,7 +104,7 @@ The first public, fully-documented release of LPExtras.
 - **`/elp` panel** with full LuckPerms management: groups, players, inheritances, permissions,
   contexts.
 - **Permission inspector** — origin, conflicts, duplicates, denials.
-- **12 ready-made presets** plus Christmas and MAGNATA packs, with export/import.
+- **Ready-made presets** with export and import.
 - **Performance engine** — shared frame cache, animates only what is watched, pauses with no
   observers.
 - **Particle effects** (removed in 1.1.0).

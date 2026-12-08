@@ -5,8 +5,9 @@ complete visual setup to a group in one click.
 
 ## Bundled presets
 
-LPExtras ships with **12 ready-made presets**, plus **Christmas** and **MAGNATA** packs. Examples
-include Sword Sweep, member gradients and festive themes.
+LPExtras ships with **24 ready-made presets** covering visual themes (Sword Sweep, Snowfall,
+Aurora, Neon, Eclipse, Fire Trail, Void, Pulse, Rainbow, Golden Orbit), plus member, staff and
+rank styles. Examples include Sword Sweep, member gradients and other themes.
 
 ## Preset structure
 

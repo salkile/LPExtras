@@ -67,7 +67,7 @@ from **Paper 1.21 through 26.3**.
   **automatic fallback to chest menus** on versions without the Dialog API.
 - **Full LuckPerms management** — groups, players, inheritances, permissions, contexts.
 - **Permission inspector** — where each permission comes from, conflicts, duplicates, denials.
-- **Ready-made presets** — 12 bundled presets plus Christmas and MAGNATA packs, with export and import.
+- **Ready-made presets** — 24 bundled presets (visual themes, member, staff and rank styles), with export and import.
 - **Performance engine** — a single shared frame clock, animates only what someone is watching,
   and pauses when there are no observers.
 - **Compatibility** — TAB (NEZNAMY), PlaceholderAPI and third-party chat plugins.

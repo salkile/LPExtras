@@ -14,9 +14,9 @@ O jar do LPExtras não é publicado em repositório Maven. Adicione-o como depen
 <dependency>
   <groupId>dev.lpextras</groupId>
   <artifactId>LPExtras</artifactId>
-  <version>1.1.1</version>
+  <version>1.4.0</version>
   <scope>system</scope>
-  <systemPath>${project.basedir}/libs/LPExtras-1.1.1.jar</systemPath>
+  <systemPath>${project.basedir}/libs/LPExtras-1.4.0.jar</systemPath>
 </dependency>
 ```
 
@@ -24,7 +24,7 @@ O jar do LPExtras não é publicado em repositório Maven. Adicione-o como depen
 
 ```kotlin
 dependencies {
-    compileOnly(files("libs/LPExtras-1.1.1.jar"))
+    compileOnly(files("libs/LPExtras-1.4.0.jar"))
 }
 ```
 

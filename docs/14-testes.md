@@ -128,13 +128,14 @@ Testado nos mesmos servidores reais, **usando as configs antigas da 1.0.1** (par
 
 **Paper 1.21.1 (sem Dialog API)**
 
-- Com as **configs-prontas** novas: `/elp preset import` →
-  `Importados: magnata, magnata_ouro, membro_verde, membro_leve, natal_supremo, natal, natal_bengala`.
-  `natal_supremo`, `magnata` e `membro_verde` aplicados sem avisos. Autoteste 6/6 com
+- Com as **configs-prontas** novas: `/elp preset list` mostra os **24 presets embutidos**
+  (temas visuais `sword_sweep`, `snowfall`, `aurora`, `neon`, `eclipse`, `fire_trail`, `void`,
+  `pulse`, `rainbow`, `golden_orbit`; membros `membro_verde`, `membro_leve`; e os estilos
+  de staff/rank). `/elp preset apply` aplica um preset sem avisos. Autoteste 6/6 com
   **54 efeitos válidos**, 13 movimentos ✔
 
 - Migração: `config.yml atualizado`, 2 efeitos de partícula removidos, 1 queda convertida em ❄,
-  5 presets embutidos atualizados. Habilita com `Dialogs nativos: não · 8 perfis · 17 presets` ✔
+  5 presets embutidos atualizados. Habilita com `Dialogs nativos: não · 8 perfis · 24 presets` ✔
 - **Autoteste: `AUTOTESTE OK (6/6)`**.
 - Cliente 1.21.1: `set_passengers` com veículo = jogador e passageiros = tag + efeitos ✔
 

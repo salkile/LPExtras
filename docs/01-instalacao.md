@@ -29,11 +29,11 @@ A detecção é automática. Nenhuma configuração é necessária.
 1. Pare o servidor.
 2. Copie para `plugins/`:
    - `LuckPerms-Bukkit-x.x.x.jar` (se ainda não tiver)
-   - `LPExtras-1.1.1.jar`
+   - `LPExtras-1.4.0.jar`
 3. Inicie o servidor. No console deve aparecer algo como:
 
    ```
-   [LPExtras] LPExtras v1.1.1 habilitado · Minecraft 26.3 · Dialogs nativos: sim · 8 perfis visuais · 12 presets
+   [LPExtras] LPExtras v1.4.0 habilitado · Minecraft 26.3 · Dialogs nativos: sim · 8 perfis visuais · 24 presets
    ```
 
 4. Os arquivos `config.yml`, `visuals.yml` e `presets.yml` são criados em `plugins/LPExtras/`.
@@ -41,7 +41,7 @@ A detecção é automática. Nenhuma configuração é necessária.
 ## Primeiro uso
 
 O `visuals.yml` padrão já vem com perfis para os grupos
-`dono`, `dev`, `master`, `ego_supremo`, `admin`, `mod`, `vip` e `default`.
+`dono`, `dev`, `master`, `supremo`, `admin`, `mod`, `vip` e `default`.
 Perfis de grupos que **não existem** no seu LuckPerms são ignorados — nada é criado no LP.
 
 Se seus grupos têm outros nomes, você tem duas opções:

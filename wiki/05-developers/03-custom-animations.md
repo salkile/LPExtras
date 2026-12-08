@@ -39,7 +39,7 @@ editor or `visuals.yml`):
 ```yaml
 effects:
   - type: TEXT
-    material: "★"
+    text: "★"
     movement: ZIGZAG
     distance: 1.5
 ```

@@ -9,7 +9,7 @@ Comando principal: **`/elp`** (atalhos: `/lpextras`, `/lpx`). Todos os subcomand
 | `/elp` | `lpextras.use` | Abre o painel principal (as seções visíveis dependem das outras permissões) |
 | `/elp reload` | `lpextras.reload` | Relê `config.yml`, `visuals.yml` e `presets.yml` e reaplica tudo |
 | `/elp preview <grupo>` | `lpextras.preview` | Mostra a tag + efeitos do grupo na sua frente por `preview-seconds` |
-| `/elp debug` | `lpextras.debug` | Estado do motor: rigs, entidades, custo por tick, tipo de seguimento (rígido/teleporte), cache de quadros, trocas na lista TAB, Dialogs, TAB. No jogo também mostra o diagnóstico da **sua** tag |
+| `/elp debug` | `lpextras.debug` | Estado do motor: rigs, entidades, custo por tick, tipo de seguimento (rígido/teleporte), cache de quadros, trocas na lista TAB, Dialogs, TAB, **mobs visuais** (disponibilidade, pacotes, permissões). No jogo também mostra o diagnóstico da **sua** tag |
 | `/elp debug <jogador>` | `lpextras.debug` | Grupo/perfil do jogador, efeitos e entidades, quantos o veem e se a tag está montada (seguimento rígido) |
 | `/elp debug selftest` | `lpextras.debug` | Autoteste completo (pode rodar pelo console) |
 | `/elp version` | — | Versões do plugin, servidor, API do LuckPerms e suporte a Dialogs |
@@ -37,6 +37,8 @@ Comando principal: **`/elp`** (atalhos: `/lpextras`, `/lpx`). Todos os subcomand
 | `lpextras.inheritance` | op | Gerenciar heranças entre grupos |
 | `lpextras.permissions` | op | Permissões de grupos (true/false/unset) e o Inspetor de permissões |
 | `lpextras.visual` | op | Editor visual (Tag Studio): tags, gradientes e efeitos |
+| `lpextras.mobs` | op | Usar e configurar mobs visuais (categoria Mobs do Minecraft) |
+| `lpextras.mobs.see` | op | Ver os mobs visuais de outros jogadores (quando a visibilidade do mob é \"Com permissão\") |
 | `lpextras.players` | op | Gerenciar jogadores (grupos, permissões individuais/temporárias) |
 | `lpextras.preview` | op | Pré-visualizar |
 | `lpextras.presets` | op | Aplicar, criar, exportar e importar presets |

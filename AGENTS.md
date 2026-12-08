@@ -42,34 +42,36 @@ LPExtras/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   ├── DISCUSSION_TEMPLATE/      Community discussion templates
 │   └── workflows/                GitHub Actions (build, compatibility, release)
-└── src/main/
-    ├── java/dev/lpextras/
-    │   ├── LPExtrasPlugin.java   Entry point
-    │   ├── Settings.java         Config parsing (config.yml)
-    │   ├── api/                  Public API (LPExtrasAPI, MovementFunction)
-    │   ├── command/              /elp command + self-tests (ElpCommand, SelfTest, MobTest, …)
-    │   ├── engine/               Animation engine, Rig, Anchors, NMS packets, mobs, ClientMount
-    │   ├── visual/               Effect/mob specs, catalog, gradients, movements, profiles
-    │   ├── menu/                 Native Dialog + chest menus (Panel, DialogRenderer, ChestRenderer)
-    │   ├── hook/                 PlaceholderAPI hooks
-    │   ├── listener/             Player events
-    │   ├── lp/                   LuckPerms service wrapper
-    │   └── util/                 Text, Msg, Sched, Durations
-    └── resources/
-        ├── plugin.yml
-        ├── config.yml
-        ├── visuals.yml
-        └── presets.yml
+├── src/
+│   ├── main/
+│   │   ├── java/dev/lpextras/
+│   │   │   ├── LPExtrasPlugin.java   Entry point
+│   │   │   ├── Settings.java         Config parsing (config.yml)
+│   │   │   ├── api/                  Public API (LPExtrasAPI, MovementFunction)
+│   │   │   ├── command/              /elp command + self-tests (ElpCommand, SelfTest, MobTest, …)
+│   │   │   ├── engine/               Animation engine, Rig, Anchors, NMS packets, mobs, ClientMount
+│   │   │   ├── visual/               Effect/mob specs, catalog, gradients, movements, profiles
+│   │   │   ├── menu/                 Native Dialog + chest menus (Panel, DialogRenderer, ChestRenderer)
+│   │   │   ├── hook/                 PlaceholderAPI hooks
+│   │   │   ├── listener/             Player events
+│   │   │   ├── lp/                   LuckPerms service wrapper
+│   │   │   └── util/                 Text, Msg, Sched, Durations
+│   │   └── resources/
+│   │       ├── plugin.yml
+│   │       ├── config.yml
+│   │       ├── visuals.yml
+│   │       └── presets.yml
+│   └── test/java/dev/lpextras/       JUnit 5 unit tests (pure logic: durations, text, gradients, movements)
 ```
 
 ## Building
 
 ```bash
-mvn -DskipTests package
+mvn verify
 ```
 
-Requires **JDK 21** and **Maven 3.9+**. The jar is produced at
-`target/LPExtras-<version>.jar`.
+Requires **JDK 21** and **Maven 3.9+**. `verify` compiles, runs the unit tests and produces the jar
+at `target/LPExtras-<version>.jar`. Use `-DskipTests` only when you need a compile without tests.
 
 To validate binary compatibility against a Paper API version (requires JDK 25 and the API
 classpath):
@@ -80,16 +82,24 @@ java tools/BinaryCompatCheck.java target/LPExtras-<version>.jar "<paper-api clas
 
 ## Running tests
 
-The project's tests are **runtime self-tests** executed on a real Paper server (there is no unit
-test framework):
+There are **two layers** of testing:
 
-```bash
-elp debug selftest
-```
+1. **Unit tests (JUnit 5, run in CI via `mvn verify`).** Cover the pure logic that does not need a
+   server: `Durations` parsing/formatting, `Text` (MiniMessage/colors), the gradient engine
+   (`TagRenderer`/`TagStyle`/`GradientMode`), the movement engine (`Movements`) and `MobSpec` parsing.
+   Run locally with `mvn test`.
 
-Run from the server console. It exercises gradients, movements, the panel, effects, LuckPerms, the
-Gradient Studio, the mob system (catalog, packets, position sync, spawn, **selection flow**) and the
-animation engine. A passing self-test is the primary acceptance check.
+2. **Runtime self-tests** executed on a real Paper server, which exercise the parts that need a live
+   server:
+
+   ```bash
+   elp debug selftest
+   ```
+
+   Run from the server console. It exercises gradients, movements, utilities, the panel, effects,
+   LuckPerms, the Gradient Studio, the mob system (catalog, packets, position sync, spawn,
+   **selection flow**) and the animation engine. A passing self-test is the primary acceptance check
+   for server-dependent behavior.
 
 To test on a server: place `LPExtras-<version>.jar` and LuckPerms in `plugins/`, start Paper, and
 run the self-test (e.g. via RCON or console).
