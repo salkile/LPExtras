@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Build (JDK 21)
+    name: Build & Test (JDK 21)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -21,8 +21,8 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build with Maven
-        run: mvn -B -DskipTests package
+      - name: Build and run unit tests
+        run: mvn -B verify
 
       - name: Verify jar artifact
         run: |

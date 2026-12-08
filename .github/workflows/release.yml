@@ -42,8 +42,8 @@ jobs:
           fi
           echo "Version OK: $POM_VERSION"
 
-      - name: Build and run checks
-        run: mvn -B -DskipTests package
+      - name: Build and run tests
+        run: mvn -B verify
 
       - name: Verify artifact
         run: |
