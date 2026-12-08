@@ -104,7 +104,7 @@ public final class GradientStudio {
     public Draft newDraft(String group) {
         VisualProfile vp = m.plugin.profiles().getOrCreate(group);
         String text = visual.tagTextFor(group, vp);
-        return new Draft(group, vp.tag.colors, TagRenderer.flat(text).isBlank() ? "EgoCraft" : TagRenderer.flat(text));
+        return new Draft(group, vp.tag.colors, TagRenderer.flat(text).isBlank() ? group : TagRenderer.flat(text));
     }
 
     /** Abre o estúdio para o grupo (começa com as cores atuais da tag). */
@@ -114,7 +114,7 @@ public final class GradientStudio {
         Draft d = drafts.get(p.getUniqueId());
         if (d == null || !d.group.equalsIgnoreCase(group)) {
             String text = visual.tagTextFor(group, vp);
-            d = new Draft(group, vp.tag.colors, TagRenderer.flat(text).isBlank() ? "EgoCraft" : TagRenderer.flat(text));
+            d = new Draft(group, vp.tag.colors, TagRenderer.flat(text).isBlank() ? group : TagRenderer.flat(text));
             drafts.put(p.getUniqueId(), d);
         }
         show(p, d);

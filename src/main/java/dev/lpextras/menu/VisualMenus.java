@@ -221,6 +221,10 @@ public final class VisualMenus {
                 case MOB -> Material.SPAWNER;
             };
             panel.button("<white>" + t.label, "<gray>" + t.description, icon, (pl, v) -> {
+                if (t == EffectType.MOB && !Menus.has(pl, "lpextras.mobs")) {
+                    Msg.err(pl, "Você não tem permissão para usar mobs visuais (lpextras.mobs).");
+                    return;
+                }
                 VisualProfile vp = m.plugin.profiles().getOrCreate(group);
                 EffectSpec e = defaults(t);
                 vp.effects.add(e);
@@ -275,6 +279,10 @@ public final class VisualMenus {
         EffectSpec e = vp.effects.get(idx);
         // categoria Mobs: editor dedicado (catálogo + customização)
         if (e.type == EffectType.MOB) {
+            if (!Menus.has(p, "lpextras.mobs")) {
+                Msg.err(p, "Você não tem permissão para usar mobs visuais (lpextras.mobs).");
+                return;
+            }
             m.mobs.openEditor(p, group, idx);
             return;
         }

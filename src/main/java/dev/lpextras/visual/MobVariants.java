@@ -50,7 +50,6 @@ import org.bukkit.entity.Wither;
 import org.bukkit.entity.Wolf;
 import org.bukkit.entity.Zombie;
 import org.bukkit.entity.ZombieVillager;
-import org.bukkit.material.Colorable;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -796,7 +795,7 @@ public final class MobVariants {
     public static int periodicEvent(EntityType type, MobSpec spec, long tick) {
         if (!spec.animationEnabled || spec.nativeAnimation == null) return -1;
         String anim = spec.nativeAnimation.toUpperCase(Locale.ROOT);
-        long period = Math.max(20L, Math.round(60.0 / Math.max(0.2, 1.0)));
+        long period = 60L; // ~3 s para animações periódicas (SWING)
         return switch (type.name()) {
             case "WARDEN" -> {
                 if ("TENDRILS".equals(anim) && tick % 25 == 0) yield 61;
@@ -951,10 +950,5 @@ public final class MobVariants {
         } catch (Exception e) {
             return def;
         }
-    }
-
-    // suprime aviso se Colorable não for referenciado diretamente em versões futuras
-    static boolean isColorable(Entity e) {
-        return e instanceof Colorable;
     }
 }

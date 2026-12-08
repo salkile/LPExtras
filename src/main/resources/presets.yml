@@ -451,12 +451,12 @@ presets:
         cycle: 6.5
         scale: 0.26
 
-  # ---- EGO SUPREMO: inferno (vermelho) — tornado de brasas, cargas de fogo, núcleo de magma ----
-  rank_ego_supremo:
-    description: "EGO SUPREMO infernal: chamas correndo pela tag em itálico (o nome também queima), tornado de brasas subindo, cargas de fogo orbitando e um núcleo de magma girando"
+  # ---- SUPREMO: inferno (vermelho) — tornado de brasas, cargas de fogo, núcleo de magma ----
+  rank_supremo:
+    description: "SUPREMO infernal: chamas correndo pela tag em itálico (o nome também queima), tornado de brasas subindo, cargas de fogo orbitando e um núcleo de magma girando"
     keep-text: false
     tag:
-      text: "✸ EGO SUPREMO ✸"
+      text: "✸ SUPREMO ✸"
       colors: ["#FF1A1A", "#FF5A00", "#C80000", "#FF2E4D", "#8E0000"]
       mode: HORIZONTAL
       cycle: 1.8
@@ -531,12 +531,12 @@ presets:
         count: 3
         scale: 0.07
 
-  # ---- EGO PLUS: arcano (roxo) — cristal de ametista, fragmentos em halo, rastro mágico ----
-  rank_ego_plus:
-    description: "EGO PLUS arcano: ametista em diagonal, cristal girando acima da tag, fragmentos de ametista em halo e um rastro mágico atravessando"
+  # ---- PLUS: arcano (roxo) — cristal de ametista, fragmentos em halo, rastro mágico ----
+  rank_plus:
+    description: "PLUS arcano: ametista em diagonal, cristal girando acima da tag, fragmentos de ametista em halo e um rastro mágico atravessando"
     keep-text: false
     tag:
-      text: "✧ EGO PLUS ✧"
+      text: "✧ PLUS ✧"
       colors: ["#7B1FFF", "#B44DFF", "#E6B8FF", "#9933FF"]
       mode: DIAGONAL
       cycle: 3.6

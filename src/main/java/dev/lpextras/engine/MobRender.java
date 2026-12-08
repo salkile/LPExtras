@@ -244,6 +244,20 @@ final class MobRender {
         return (float) Math.toDegrees(Math.atan2(-dz, dx)) + (entry.invertYaw() ? 180f : 0f);
     }
 
+    /**
+     * O viewer pode enxergar este mob? Aplica a regra {@link MobSpec.Visibility}. O filtro de
+     * distância/alcance já foi feito pelo {@link Rig#syncViewers}; aqui só a regra de visibilidade.
+     */
+    boolean canSee(Player viewer) {
+        boolean isOwner = ownerId != null && viewer.getUniqueId().equals(ownerId);
+        return switch (mob.visibility) {
+            case DEFAULT -> true;
+            case OTHERS -> !isOwner;
+            case SELF -> isOwner;
+            case PERMISSION -> viewer.hasPermission("lpextras.mobs.see");
+        };
+    }
+
     private Player owner() {
         if (ownerId == null) return null;
         return engine.plugin().getServer().getPlayer(ownerId);

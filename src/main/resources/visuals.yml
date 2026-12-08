@@ -68,10 +68,10 @@ groups:
         sync-color: false
         color: "#FFD700"
 
-  ego_supremo:
+  supremo:
     enabled: true
     tag:
-      text: "EGO SUPREMO"
+      text: "SUPREMO"
       colors: ["#FF00CC", "#7F5AF0", "#00C2FF", "#2CB67D", "#FFE600", "#FF7A00"]
       mode: HORIZONTAL
       cycle: 4.0

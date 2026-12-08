@@ -5,7 +5,6 @@ import dev.lpextras.gui.PanelValues;
 import dev.lpextras.util.Msg;
 import dev.lpextras.util.Text;
 import dev.lpextras.visual.EffectSpec;
-import dev.lpextras.visual.EffectType;
 import dev.lpextras.visual.MobCatalog;
 import dev.lpextras.visual.MobSpec;
 import dev.lpextras.visual.MobVariants;
@@ -15,7 +14,6 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Catálogo e editor da categoria <b>Mobs do Minecraft</b>.

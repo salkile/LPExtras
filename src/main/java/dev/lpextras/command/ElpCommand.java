@@ -214,6 +214,14 @@ public final class ElpCommand implements TabExecutor {
                 ? "<green>rígido</green> <dark_gray>(montada no cliente, como um nametag vanilla)"
                 : "<yellow>por teleporte</yellow> <dark_gray>(" + Text.esc(String.valueOf(dev.lpextras.engine.ClientMount.failure())) + ")")
                 + " <gray>· vínculos enviados: <white>" + dev.lpextras.engine.ClientMount.sent());
+        Msg.send(sender, "<gray>Mobs visuais: " + (plugin.settings().mobsEnabled
+                ? (dev.lpextras.engine.MobPackets.available()
+                    ? "<green>disponível</green> <dark_gray>(pacote NMS · max " + plugin.settings().maxMobEntities + "/jogador)"
+                    : "<red>indisponível</red> <dark_gray>(" + Text.esc(String.valueOf(dev.lpextras.engine.MobPackets.failure())) + ")")
+                : "<red>desligado</red> <dark_gray>(visual.mobs.enabled: false)")
+                + " <gray>· pacotes enviados: <white>" + dev.lpextras.engine.MobPackets.sent());
+        Msg.send(sender, "<gray>Permissões: <white>lpextras.mobs=" + (sender.hasPermission("lpextras.mobs") ? "<green>sim" : "<red>não")
+                + "</white> · <white>lpextras.mobs.see=" + (sender.hasPermission("lpextras.mobs.see") ? "<green>sim" : "<red>não") + "</white>");
         Msg.send(sender, "<gray>Frames: cache <white>" + e.frames().hits() + "</white> reaproveitados / <white>" + e.frames().misses()
                 + "</white> calculados · trocas na lista TAB: <white>" + e.tabUpdates() + "</white> · relógio único: <white>" + e.now());
         Msg.send(sender, "<gray>Perfis: <white>" + plugin.profiles().all().size() + "</white> · presets: <white>" + plugin.presets().all().size()
@@ -260,6 +268,19 @@ public final class ElpCommand implements TabExecutor {
         dev.lpextras.engine.Rig rig = e.rigs().get(t.getUniqueId());
         Msg.send(sender, "<gray>" + t.getName() + ": grupo <white>" + a.group() + "</white> · perfil <white>" + prof.id + "</white> (" + prof.tag.mode.label + ")"
                 + " · efeitos: <white>" + prof.effects.size() + "</white> (entidades: <white>" + entities + "</white>)");
+        // mobs visuais do perfil: visibilidade configurada por efeito
+        int mobCount = 0;
+        java.util.Set<String> vis = new java.util.TreeSet<>();
+        for (var spec : prof.effects) {
+            if (spec.type == dev.lpextras.visual.EffectType.MOB && spec.enabled) {
+                mobCount++;
+                vis.add(spec.mob.visibility.name());
+            }
+        }
+        if (mobCount > 0) {
+            Msg.send(sender, "<gray>Mobs visuais: <white>" + mobCount + "</white> · visibilidade: <white>"
+                    + String.join(", ", vis) + "</white>" + (t.hasPermission("lpextras.mobs.see") ? " <dark_gray>(você tem lpextras.mobs.see)" : ""));
+        }
         if (rig == null) {
             Msg.send(sender, "<red>Sem rig ativo</red> <gray>(motor desligado, modo OFF sem efeitos ou jogador invisível/espectador).");
         } else {

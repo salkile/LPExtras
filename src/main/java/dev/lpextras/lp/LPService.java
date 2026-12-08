@@ -273,8 +273,7 @@ public final class LPService {
             }
             ctx = formatContext(node.getContexts());
             if (node.hasExpiry()) expiry = dev.lpextras.util.Durations.until(node.getExpiry());
-            if (!node.getKey().equalsIgnoreCase(perm) && !inherited) origin = origin + " (via " + node.getKey() + ")";
-            else if (!node.getKey().equalsIgnoreCase(perm)) origin = origin + " (via " + node.getKey() + ")";
+            if (!node.getKey().equalsIgnoreCase(perm)) origin = origin + " (via " + node.getKey() + ")";
         }
         String type = h instanceof Group ? "grupo" : "jogador";
         String name = h instanceof Group g ? g.getName() : (h instanceof User u ? userName(u) : h.getFriendlyName());

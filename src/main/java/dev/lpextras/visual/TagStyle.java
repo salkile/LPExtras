@@ -91,8 +91,7 @@ public final class TagStyle {
 
     /** Posição contínua no ciclo de cores (0..1), baseada no relógio global — nunca reinicia. */
     public double phase(long nowMillis) {
-        double period = cycle * 1000.0;
-        double p = (nowMillis % (long) (period * 1000)) / period;
+        double p = (nowMillis / 1000.0) / cycle;
         return p - Math.floor(p);
     }
 

@@ -7,6 +7,7 @@ import dev.lpextras.lp.LPService;
 import dev.lpextras.util.Msg;
 import dev.lpextras.util.Sched;
 import dev.lpextras.util.Text;
+import dev.lpextras.util.Durations;
 import dev.lpextras.visual.EffectSpec;
 import dev.lpextras.visual.GradientMode;
 import dev.lpextras.visual.MovementFrame;
@@ -85,6 +86,25 @@ final class SelfTest {
             Msg.send(s, "<red>✖</red> Movimentos: " + t);
         }
 
+        // 2b. Utilitários: Durations (conversão de durações) e Text (MiniMessage/cores)
+        try {
+            if (Durations.parse("1d12h30m").getSeconds() != 131400) throw new IllegalStateException("1d12h30m");
+            if (Durations.parse("2w").getSeconds() != 14 * 86400) throw new IllegalStateException("2w");
+            if (Durations.parse("45s").getSeconds() != 45) throw new IllegalStateException("45s");
+            if (Durations.parse("perm") != null || Durations.parse("") != null) throw new IllegalStateException("perm/vazio deve ser null");
+            boolean threw = false;
+            try { Durations.parse("abc"); } catch (IllegalArgumentException ex) { threw = true; }
+            if (!threw) throw new IllegalStateException("duração inválida deve lançar");
+            if (!"1d 12h 30m".equals(Durations.format(Durations.parse("1d12h30m")))) throw new IllegalStateException("formato incorreto");
+            if (Text.plain(Text.mm("<green>ok</green>")).equals("ok") != true) throw new IllegalStateException("Text.mm/plain");
+            if (Text.plain(Text.mm("<red>a</red><blue>b</blue>")).equals("ab") != true) throw new IllegalStateException("Text.mm multicolorido");
+            ok++;
+            Msg.send(s, "<green>✔</green> Utilitários: Durations (conversão/formatação) e Text (MiniMessage/plain) OK");
+        } catch (Throwable t) {
+            fail++;
+            Msg.send(s, "<red>✖</red> Utilitários: " + t);
+        }
+
         // 3. Painéis (Dialog nativo + baú)
         try {
             Panel panel = Panel.of("<gold>Autoteste");
@@ -148,10 +168,11 @@ final class SelfTest {
             Msg.send(s, "<red>✖</red> Gradient Studio: " + t);
         }
 
-        // 7. Mobs visuais (catálogo dinâmico + variações + pacotes)
+        // 7. Mobs visuais (catálogo dinâmico + variações + pacotes + fluxo de seleção)
         try {
-            MobTest.run(plugin, s);
-            ok++;
+            int mobFailures = MobTest.run(plugin, s);
+            if (mobFailures == 0) ok++;
+            else fail += mobFailures;
         } catch (Throwable t) {
             fail++;
             Msg.send(s, "<red>✖</red> Mobs: " + t);

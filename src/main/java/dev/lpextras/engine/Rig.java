@@ -4,8 +4,6 @@ import dev.lpextras.Settings;
 import dev.lpextras.util.Text;
 import dev.lpextras.visual.EffectSpec;
 import dev.lpextras.visual.EffectType;
-import dev.lpextras.visual.MobCatalog;
-import dev.lpextras.visual.MobSpec;
 import dev.lpextras.visual.MovementFrame;
 import dev.lpextras.visual.Movements;
 import dev.lpextras.visual.TagRenderer;
@@ -656,6 +654,7 @@ public final class Rig {
         if (tagEntity != null) apply(v, tagEntity, visible);
         for (Fx f : fx) for (Display d : f.entities) apply(v, d, visible);
         for (MobRender mr : mobs) {
+            if (visible && !mr.canSee(v)) continue;
             if (visible) mr.show(v);
             else mr.hide(v);
         }
