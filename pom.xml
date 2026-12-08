@@ -16,7 +16,7 @@
         <!-- Bytecode Java 21: roda no Paper 1.21.x (Java 21) e no Paper 26.x (Java 25) -->
         <maven.compiler.release>21</maven.compiler.release>
         <!-- API base. Use -Dpaper.version=26.3.build.272-stable para validar contra o 26.3 -->
-        <paper.version>1.21.11-R0.1-SNAPSHOT</paper.version>
+        <paper.version>26.3.build.273-stable</paper.version>
     </properties>
 
     <repositories>
