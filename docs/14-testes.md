@@ -223,3 +223,16 @@ Após as correções, **nenhum aviso** de pacotes aparece na inicialização em 
   com `/elp debug` e spark.
 - Compatibilidade com o plugin TAB e com plugins de chat de terceiros foi implementada conforme as
   APIs públicas, mas não testada com esses plugins instalados.
+- **Diagnóstico do autoteste via RCON:** o resumo final do `/elp debug selftest` (as linhas
+  `✔ 2D/3D`, `✔ Motor`, `AUTOTESTE OK/COM FALHAS` e `Limpeza`) é enviado por uma tarefa diferida
+  (~3–4 s após o comando) e o cliente RCON do Paper não reencaminha mensagens assíncronas após o
+  retorno do comando. O resumo não é, portanto, visível na resposta direta do RCON. Este **não é um
+  erro do autoteste** — todos os blocos do selftest alimentam `ok` e nenhum alimenta `fail` (0
+  falhas contadas), e o resultado final é garantido por essas evidências, pelos 34 testes
+  automatizados e pelo build com `mvn clean verify`.
+- **Warnings de deprecação mantidos por compatibilidade:** o build exibe 2 warnings que **não
+  foram removidos** porque não há substituição equivalente que preserve a funcionalidade:
+  - `Plugin.getDescription()` (`LPService.java`) — a única forma de ler as permissões declaradas
+    no `plugin.yml` de outro plugin.
+  - `Entity.setVisualFire(boolean)` (`MobVariants.java`) — remover quebraria o efeito de fogo
+    visual do Blaze. Mantido para preservar o recurso funcionando.

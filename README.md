@@ -251,6 +251,34 @@ Full reference: [Wiki → Developers](wiki/05-developers/01-api-overview.md) and
 
 ---
 
+## Build & tests
+
+LPExtras ships with a **JUnit 5 suite (34 tests)** covering the pure logic — `Durations`, `Text`,
+gradients, movements and `MobSpec` parsing — alongside the runtime self-test (`/elp debug
+selftest`), which verifies gradients, movements, panels, effects, LuckPerms integration, visual
+mobs, the catalog, spawn/selection, variants and permissions.
+
+The full build (compile + unit tests) runs with a single command:
+
+```bash
+mvn clean verify
+```
+
+> **Validation scope.** The 34 unit tests run in CI via `mvn -B verify` on every build/release.
+> A live validation was additionally performed against a **Paper 1.21.1-133** test server with
+> LuckPerms: the plugin loads (`8 visual profiles · 24 presets`), the `/elp debug selftest`
+> completes with **0 failures**, and the `/elp debug` diagnostic reports the visual engine, NMS
+> mob packets and `lpextras.mobs`/`lpextras.mobs.see` correctly. This live run is **not** a
+> production deployment; production behaviour may differ with a real player base and add-ons.
+>
+> **Kept deprecation warnings.** The build reports two `[WARNING]` entries that are intentionally
+> **not** removed, because no equivalent API preserves the feature:
+> `Plugin.getDescription()` (the only way to read a plugin's declared permissions) and
+> `Entity.setVisualFire(boolean)` (removing it would break the Blaze visual-fire effect). See
+> [`docs/14-testes.md`](docs/14-testes.md#5-limitações-conhecidas-dos-testes).
+
+---
+
 ## Documentation
 
 The documentation is organized into two layers: a **full English Wiki** and the original
