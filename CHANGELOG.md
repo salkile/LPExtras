@@ -54,6 +54,21 @@ The first public, fully-documented release of LPExtras.
 - Repository reorganized for a professional, contribution-ready presentation.
 - EgoCraft branding removed from current plugin defaults (Gradient Studio default name, the
   `supremo` visual profile and the `rank_supremo`/`rank_plus` presets).
+- CI (`build.yml` and `release.yml`) now runs **`mvn -B verify`** so unit tests run on every
+  build and release, not just compilation.
+
+### Notes (technical transparency)
+
+- **Two deprecation warnings are intentionally kept** (no equivalent API preserves the feature):
+  `Plugin.getDescription()` (the only way to read another plugin's declared permissions) and
+  `Entity.setVisualFire(boolean)` (removing it would break the Blaze visual-fire effect). They
+  are not bugs; see `docs/14-testes.md`.
+- **Self-test via RCON:** the final summary lines of `/elp debug selftest` (`✔ 2D/3D`, `✔ Motor`,
+  `AUTOTESTE OK/COM FALHAS`) are sent by a delayed task and the Paper RCON client does not relay
+  asynchronous messages after the command returns, so they are not shown in the direct RCON
+  response. This is a **known limitation of RCON**, not a self-test failure — every block reports
+  `ok`, none reports `fail`, and the result is confirmed by the 34 unit tests and `mvn clean
+  verify`.
 
 ## [1.3.0]
 
